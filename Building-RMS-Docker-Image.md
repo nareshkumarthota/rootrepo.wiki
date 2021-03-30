@@ -14,8 +14,7 @@ See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#prepa
   ```
   build_image -i rms -s <installers-directory/BE_HOME_location> [-a <rms-artifact-directory>] [-t <rms-image-name>:<rms-image-version>]  [-d <Dockerfile>] [-b <name-of-buildtool>] [-h]
   ```
-**Note:** For the Linux platform you can use `buildah` tool to build image instead of `docker`. The `buildah` tool can be installed from [here](https://github.com/containers/buildah/blob/master/install.md). After installation pass in `--build-tool` flag with `buildah` as value to the `build_image.sh` script.
-
+  
 - **RMS Docker Image by Using Software Installers**
 
     The source type should be installers directory location to build rms image using the installers.

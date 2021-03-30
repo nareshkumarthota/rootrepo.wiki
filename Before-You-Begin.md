@@ -1,6 +1,6 @@
 You can containerize a TIBCO BusinessEvents application by using Docker. You can also run the dockerized TIBCO BusinessEvents application in a Kubernetes cluster on the cloud platform of your choice.
 
-Note: Instead of docker you can containerize TIBCO BusinessEvents application with help of [`buildah`](https://buildah.io/) tool. This tool is supported only in linux variants.
+In linux machines, In addition to `docker` you can also use `buildah` to containerize TIBCO BusinessEvents application.
 
 ## Supported Versions
 
@@ -49,3 +49,5 @@ Ensure that you have the following infrastructure in place:
 -   If you are running the application in a Kubernetes cluster on a cloud platform, ensure that you have an active account on that cloud platform.
 
 -   Openshift's Source-to-image toolkit can be downloaded from [here](https://github.com/openshift/source-to-image#installation). This toolkit is used to build TIBCO BusinessEvents application image from TIBCO BusinessEvents S2I Builder image.
+
+-   In your linux platform if you choose to build container image with `buildah` tool, Install it from [here](https://github.com/containers/buildah/blob/master/install.md). After installation pass in `--build-tool` flag with `buildah` as value to the `build_image.sh` script.

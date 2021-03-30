@@ -15,7 +15,6 @@ See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#prepa
   ```
   build_image -i teagent -s <installers-directory/BE_HOME_location> [-t <teagent-image-name>:<teagent-image-version>] [-d <Dockerfile>] [-b <name-of-buildtool>] [-h]
   ```
-**Note:** For the Linux platform you can use `buildah` tool to build image instead of `docker`. The `buildah` tool can be installed from [here](https://github.com/containers/buildah/blob/master/install.md). After installation pass in `--build-tool` flag with `buildah` as value to the `build_image.sh` script.
 
 - **Docker Image by Using Software Installers**
 
