@@ -12,9 +12,8 @@ See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#prepa
   **Syntax:**
 
   ```
-  build_image -i rms -s <installers-directory/BE_HOME_location> [-a <rms-artifact-directory>] [-t <rms-image-name>:<rms-image-version>]  [-d <Dockerfile>] [-b <name-of-buildtool>] [-h]
+  build_image -i rms -s <installers-directory/BE_HOME_location> [-a <rms-artifact-directory>] [-t <rms-image-name>:<rms-image-version>]  [-d <Dockerfile>] [-h]
   ```
-  
 - **RMS Docker Image by Using Software Installers**
 
     The source type should be installers directory location to build rms image using the installers.

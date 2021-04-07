@@ -28,8 +28,9 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
   **Syntax:**
 
   ```
-  build_image -i app -s <installers-directory/BE_HOME_location> -a <apps-artifact-directory> -t <app-image-name>:<app-image-version> [--gv-provider <names-of-GV-providers>] [-d <Dockerfile>] [-b <name-of-buildtool>] [-h]
+  build_image -i app -s <installers-directory/BE_HOME_location> -a <apps-artifact-directory> -t <app-image-name>:<app-image-version> [--gv-provider <names-of-GV-providers>] [-d <Dockerfile>] [-h]
   ```
+
 -   **Using Software Installers**
     
     The source type should be installers directory location to build image using the installers.

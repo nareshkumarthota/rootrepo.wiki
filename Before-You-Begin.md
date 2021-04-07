@@ -1,10 +1,8 @@
-You can containerize a TIBCO BusinessEvents application by using Docker. You can also run the dockerized TIBCO BusinessEvents application in a Kubernetes cluster on the cloud platform of your choice.
-
-In linux machines, In addition to `docker` you can also use `buildah` to containerize TIBCO BusinessEvents application.
+You can containerize a TIBCO BusinessEvents application by using any OCI container tool(`docker`,`buildah`). You can also run the containerized TIBCO BusinessEvents application in a Kubernetes cluster on the cloud platform of your choice.
 
 ## Supported Versions
 
-Before you begin, see TIBCO BusinessEvents Readme for supported versions of Docker and cloud platforms.
+Before you begin, see TIBCO BusinessEvents Readme for supported versions of `docker`,`buildah` and cloud platforms.
 
 These scripts have been tested on TIBCO BusinessEvents versions 5.6.1, 6.0.0 and 6.1.0
 
@@ -13,6 +11,7 @@ These scripts have been tested on TIBCO BusinessEvents versions 5.6.1, 6.0.0 and
 Before you begin, you must be familiar with the following concepts and services:
 
 -   Docker concepts. See [Docker Documentation](https://docs.docker.com/).
+-   Buildah concepts. See [Buildah Documentation](https://buildah.io/).
 -   Kubernetes concepts. See [Kubernetes Documentation](https://kubernetes.io/docs/home/).
 -   Administration knowledge of the cloud platform and the service that you want to use:
     -   [Amazon Web Services \(AWS\)](https://docs.aws.amazon.com/)
@@ -25,7 +24,6 @@ Before you begin, you must be familiar with the following concepts and services:
 
 Ensure that you have the following infrastructure in place:
 
--   A machine with the Docker installation and initial setup based on your operating system, to generate Docker images. For complete information about Docker installation, see [Docker Documentation](https://docs.docker.com/).
 -   TIBCO BusinessEvents installation and a TIBCO BusinessEvents project that you want to deploy and run on the cloud. For installation instructions, see the *TIBCO BusinessEvents Installation Guide* at [TIBCO BusinessEvents Documentation](https://docs.tibco.com/products/tibco-businessevents-enterprise-edition).
 -   Clone or download the `cloud` folder from the [TIBCO BusinessEvents GitHub repository](https://github.com/TIBCOSoftware/be-tools) to your system. You can download the `cloud` folder to any location on your system. The `cloud` folder contains utilities to deploy and monitor your TIBCO BusinessEvents applications on different cloud platforms by using Docker and Kubernetes.
 
@@ -43,11 +41,7 @@ Ensure that you have the following infrastructure in place:
 
 
     **Note** **\(macOS only\)**: <br>
-    On the macOS platform, you can build only Linux containers. To build a Docker image on macOS, you must store the TIBCO BusinessEvents Linux installer ZIP file \(`TIB_businessevents-enterprise_<version>_linux26gl25_x86_64.zip`\) on your computer instead of the macOS installer ZIP file. Similarly, if your application uses TIBCO BusinessEvents add-ons \(OR\) TIBCO ActiveSpaces \(OR\) TIBCO FTL, download respective Linux installers on your computer.
+    On the macOS platform, you can build only Linux containers. To build a Container image on macOS, you must store the TIBCO BusinessEvents Linux installer ZIP file \(`TIB_businessevents-enterprise_<version>_linux26gl25_x86_64.zip`\) on your computer instead of the macOS installer ZIP file. Similarly, if your application uses TIBCO BusinessEvents add-ons \(OR\) TIBCO ActiveSpaces \(OR\) TIBCO FTL, download respective Linux installers on your computer.
 - When building image from local installation, build script looks for FTL_HOME, ACTIVESPACES_HOME & AS_HOME in the be-engine.tra, If they are defined with valid paths, respective artefacts are copied into the image. If you want to include/exclude any of them in the docker image make sure the path is updated/emptied properly for the respective field.
 -   \(Optional\) For monitoring TIBCO BusinessEvents applications, install TIBCO Enterprise Administrator with the latest hotfix. For installation instructions, see [TIBCO Enterprise Administrator documentation](https://docs.tibco.com/products/tibco-enterprise-administrator).
 -   If you are running the application in a Kubernetes cluster on a cloud platform, ensure that you have an active account on that cloud platform.
-
--   Openshift's Source-to-image toolkit can be downloaded from [here](https://github.com/openshift/source-to-image#installation). This toolkit is used to build TIBCO BusinessEvents application image from TIBCO BusinessEvents S2I Builder image.
-
--   In your linux platform if you choose to build container image with `buildah` tool, Install it from [here](https://github.com/containers/buildah/blob/master/install.md). After installation pass in `--build-tool` flag with `buildah` as value to the `build_image.sh` script.

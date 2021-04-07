@@ -13,9 +13,8 @@ See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#prepa
   **Syntax**:
 
   ```
-  build_image -i teagent -s <installers-directory/BE_HOME_location> [-t <teagent-image-name>:<teagent-image-version>] [-d <Dockerfile>] [-b <name-of-buildtool>] [-h]
+  build_image -i teagent -s <installers-directory/BE_HOME_location> [-t <teagent-image-name>:<teagent-image-version>] [-d <Dockerfile>] [-h]
   ```
-
 - **Docker Image by Using Software Installers**
 
     The source type should be installers directory location to build teagent image using the installers.
