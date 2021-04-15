@@ -13,7 +13,7 @@ See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#prepa
 
   Copy BE Application EAR, CDD and any 3rd Party JAR files to a folder that will be referenced as the `apps-artifact-directory` value.
 
-  Go to the `BE_HOME/cloud/docker` folder and run the `build_image` application Docker image building script.
+  Go to the `BE_HOME/cloud/docker` folder and run the `build_image` script.
 
   **Syntax:**
 
@@ -43,7 +43,7 @@ See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#prepa
 
 ### Running in Local Environment
 
-You can run image build from `buildah` tool in local, But this requires `podman` tool to do that. Complete information about `podman` is available [here](https://podman.readthedocs.io/en/latest/index.html).
+You can run image build from `buildah` tool in local, But this requires `podman` tool. Complete information about `podman` is available [here](https://podman.readthedocs.io/en/latest/index.html).
 
 ### Deploying in cloud
 

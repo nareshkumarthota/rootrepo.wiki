@@ -1,6 +1,6 @@
 Using the scripts provided at the TIBCO BusinessEvents GitHub repository, you can containerize TIBCO BusinessEvents application by using `docker` or `buildah` tool.
 
-A TIBCO BusinessEvents application comprises a common TIBCO BusinessEvents runtime and project \(application\) specific TIBCO BusinessEvents code running inside the TIBCO BusinessEvents runtime. Thus to containerize a TIBCO BusinessEvents application, TIBCO BusinessEvents software archive and application archive are included in the Docker image.
+A TIBCO BusinessEvents application comprises a common TIBCO BusinessEvents runtime and project \(application\) specific TIBCO BusinessEvents code running inside the TIBCO BusinessEvents runtime. Thus to containerize a TIBCO BusinessEvents application, TIBCO BusinessEvents software archive and application archive are included in the Container image.
 
 ## Scripts with BusinessEvents
 
@@ -42,6 +42,7 @@ Usage: build_image.sh
 
 **Note for the Windows platform:** 
 * Use `build_image.bat` script and enclose all arguments in double quotes \("\)
+* Flags `disable-tests` and `build-tool` not applicable in windows environment.
 * If you are building from a Windows machine behind a firewall, you may see error like - "Unable to connect to
 the remote server". In such case you need to configure your firewall to allow all traffic on the nat virtual adapter which is only used by containers
 
