@@ -54,6 +54,7 @@ the remote server". In such case you need to configure your firewall to allow al
 
 To Containerize TIBCO BusinessEvents components, see the following topics:
 
--   [Containerizing TIBCO BusinessEvents in Docker](Dockerize-TIBCO-BusinessEvents)
--   [Containerizing TIBCO BusinessEvents in Non Docker](NonDocker-TIBCO-BusinessEvents)
-
+-   [Containerizing TIBCO BusinessEvents Application](Containerizing-TIBCO-BusinessEvents-Application)
+-   [Containerizing TIBCO BusinessEvents RMS](Containerizing-RMS)
+-   [Containerizing TEA](Building-TIBCO-BusinessEvents-Enterprise-Administrator-Agent)
+-   [Running BE in local](Running-TIBCO-BusinessEvents)
