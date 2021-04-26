@@ -11,7 +11,7 @@ TIBCO BusinessEvents provides the `build_image` script for building images of TI
 -   `rms` - To build the Container image for RMS.
 -   `teagent` - To build the Container image for TIBCO BusinessEvents Enterprise Administrator Agent.
 
-`build_image` script uses the platform-specific Dockerfiles bundled with TIBCO BusinessEvents at BE_HOME\cloud\docker\dockerfiles. For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfile for TIBCO BusinessEvents](Dockerfile-for-TIBCO-BusinessEvents).
+`build_image` script uses the platform-specific Dockerfiles bundled with TIBCO BusinessEvents at BE_HOME\cloud\docker\dockerfiles. For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfiles for TIBCO BusinessEvents](Dockerfiles-for-TIBCO-BusinessEvents).
 
 ```sh
 Usage: build_image.sh
@@ -19,7 +19,10 @@ Usage: build_image.sh
  [-i/--image-type]    :    Type of the image to build ("app"|"rms"|"teagent"|"s2ibuilder") [required]
                            Note: For s2ibuilder image usage refer to be-tools wiki.
 
- [-a/--app-location]  :    Path to BE application where cdd, ear & optional supporting jars are present [required if --image-type is "app"]
+ [-a/--app-location]  :    Path to BE application where cdd, ear & optional supporting jars are present
+                           Note: Required if --image-type is "app"
+                                 Optional if --image-type is "rms"
+                                 Ignored  if --image-type is "teagent" or "s2ibuilder"
 
  [-s/--source]        :    Path to BE_HOME or TIBCO installers (BusinessEvents, Activespaces or FTL) are present (default "../../")
 
@@ -28,12 +31,13 @@ Usage: build_image.sh
  [-d/--docker-file]   :    Dockerfile to be used for generating image [optional]
 
  [--gv-provider]      :    Name of GV provider to be included in the image ("consul"|"http"|"custom") [optional]
-                           To add more than one GV use comma separated format ex: "consul,http"
+                           To add more than one GV use comma separated format ex: "consul,http" 
                            Note: This flag is ignored if --image-type is "teagent"
 
  [--disable-tests]    :    Disables docker unit tests on created image (applicable only for "app" and "s2ibuilder" image types) [optional]
 
  [-b/--build-tool]    :    Build tool to be used ("docker"|"buildah") (default is "docker")
+                           Note: s2ibuilder image and docker unit tests not supported for buildah.
 
  [-h/--help]          :    Print the usage of script [optional]
 

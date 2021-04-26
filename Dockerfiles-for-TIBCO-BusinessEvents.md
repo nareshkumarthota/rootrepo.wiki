@@ -1,26 +1,26 @@
-TIBCO BusinessEvents provides the Dockerfiles for creating Docker image of the TIBCO BusinessEvents application and components.
+TIBCO BusinessEvents provides the Dockerfiles for creating container image of the TIBCO BusinessEvents application and components.
 
-The Dockerfiles for different platforms and components provided with TIBCO BusinessEvents to build Docker image by using either software installers or by using the existing TIBCO BusinessEvents installation. The following table lists Dockerfiles provided with the TIBCO BusinessEvents installation, along with the list of the script files that are using the Dockerfile and type of the container:
+The Dockerfiles for different platforms and components provided with TIBCO BusinessEvents to build container image by using either software installers or by using the existing TIBCO BusinessEvents installation. The following table lists Dockerfiles provided with the TIBCO BusinessEvents installation, along with the list of the script files that are using the Dockerfile and type of the container:
 
 |Files Location|Dockerfile|Platform|Used for Creating the Docker Image of|Associated Script File|
 |--------------|----------|--------|-------------------------------------|----------------------|
-|BE_HOME/cloud/docker/dockerfiles \(*For the Docker image based on software installers*\)|Dockerfile|Ubuntu|TIBCO BusinessEvents application|build_image.sh|
+|BE_HOME/cloud/docker/dockerfiles \(*For the Container image based on software installers*\)|Dockerfile|Ubuntu|TIBCO BusinessEvents application|build_image.sh|
 ||Dockerfile.rhel|Red Hat Enterprise Linux|TIBCO BusinessEvents application|build_image.sh|
 ||Dockerfile.win|Microsoft Windows|TIBCO BusinessEvents application|build_image.bat|
 ||Dockerfile-rms|Ubuntu|Rule Management Server \(RMS\)|build_image.sh|
 ||Dockerfile-rms.win|Microsoft Windows|Rule Management Server \(RMS\)|build_image.bat|
 ||Dockerfile-teagent|Ubuntu **Note:** The same Dockerfile is used on both Linux and Windows platforms, and creates a Linux container.|TIBCO BusinessEvents Enterprise Administrator Agent|build_image.sh build_image.bat|
-|BE_HOME/cloud/docker/dockerfiles \(*For the Docker image based on the existing TIBCO BusinessEvents installation*\)|Dockerfile_fromtar|Ubuntu|TIBCO BusinessEvents application|build_image.sh|
+|BE_HOME/cloud/docker/dockerfiles \(*For the Container image based on the existing TIBCO BusinessEvents installation*\)|Dockerfile_fromtar|Ubuntu|TIBCO BusinessEvents application|build_image.sh|
 ||Dockerfile_fromtar.win|Microsoft Windows|TIBCO BusinessEvents application|build_image.bat|
 ||Dockerfile-rms_fromtar|Ubuntu|Rule Management Server \(RMS\)|build_image.sh|
 ||Dockerfile-rms_fromtar.win|Microsoft Windows|Rule Management Server \(RMS\)|build_image.bat|
 ||Dockerfile-teagent_fromtar|Ubuntu|TIBCO BusinessEvents Enterprise Administrator Agent|build_image.sh|
 
-**Note:** When building the Red Hat Enterprise Linux based Docker image, update the dockerfile \(`Dockerfile.rhel`\) with your subscribed Red Hat Docker image before running the Docker build script. In the Dockerfile, replace the `<RHEL_IMAGE>` placeholder with the Red Hat Enterprise Linux Docker image name.
+**Note:** When building the Red Hat Enterprise Linux based Docker image, update the dockerfile \(`Dockerfile.rhel`\) with your subscribed Red Hat Container image before running the Build script. In the Dockerfile, replace the `<RHEL_IMAGE>` placeholder with the Red Hat Enterprise Linux Container image name.
 
 To use any other platform, update the Dockerfile with the platform details. For more information about Dockerfile structure, see [Docker Documentation](https://docs.docker.com/engine/reference/builder/).
 
-The following sections identify key instructions to set up key configurations for the TIBCO BusinessEvents Docker images.
+The following sections identify key instructions to set up key configurations for the TIBCO BusinessEvents Container images.
 
 ## Environment Variables \(`ENV`\)
 
@@ -57,7 +57,7 @@ The `VOLUME` instruction is used to enable access from your container to a direc
 VOLUME /dir1, /dir2 ...
 ```
 
-Using data volumes, you can persist the data across Docker runs. For example, in the default Dockerfile ActiveSpaces Shared Nothing file stores, the log file locations and the Rule Management Server directories are configured. The Docker volumes for them are created and all internal file paths are rooted to the specified directories. These volumes are predefined in Dockerfiles provided with TIBCO BusinessEvents. The following table lists the predefined \(Linux\) directory path for creating data volume. Similar paths are also defined in the Windows Dockerfiles.
+Using data volumes, you can persist the data across Docker runs. For example, in the default Dockerfile ActiveSpaces Shared Nothing file stores, the log file locations and the Rule Management Server directories are configured. The volumes for them are created and all internal file paths are rooted to the specified directories. These volumes are predefined in Dockerfiles provided with TIBCO BusinessEvents. The following table lists the predefined \(Linux\) directory path for creating data volume. Similar paths are also defined in the Windows Dockerfiles.
 
 |Volumes|Dockerfiles|Description|
 |-------|-----------|-----------|
@@ -91,5 +91,5 @@ By default the following ports are exposed by the TIBCO BusinessEvents Dockerfil
 
 These ports can be mapped during Docker run.
 
-**Parent topic:** [Dockerize TIBCO BusinessEvents](Dockerize-TIBCO-BusinessEvents)
+**Parent topic:** [Containerize TIBCO BusinessEvents](Containerize-TIBCO-BusinessEvents)
 
