@@ -3,7 +3,7 @@
 * [Containerize](Containerize-TIBCO-BusinessEvents)
   * [BE Application](Containerizing-TIBCO-BusinessEvents-Application)
   * [BE RMS](Containerizing-RMS)
-  * [TEA](Building-TIBCO-BusinessEvents-Enterprise-Administrator-Agent)
+  * [TEA](Containerizing-TIBCO-BusinessEvents-Enterprise-Administrator-Agent)
   * [Running BE](Running-TIBCO-BusinessEvents)
   * [Using GV Configuration Framework](Using-GV-Configuration-Framework)
   * [Multihost Clustering on AWS EC2 Using Docker](Setting-Up-BusinessEvents-Multihost-Clustering-on-Amazon-EC2-Instances-Using-Docker)
