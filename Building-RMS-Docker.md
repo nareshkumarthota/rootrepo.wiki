@@ -34,3 +34,5 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
   ```
 
 **Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).
+
+**Parent topic:** [Containerizing TIBCO BusinessEvents RMS](Containerizing-RMS)

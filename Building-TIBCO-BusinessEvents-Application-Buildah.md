@@ -35,3 +35,5 @@ TIBCO BusinessEvents provides `build_image` script file to build a Container ima
     ```
     ./build_image.sh -i app -s /home/user/tibco/be/5.6 -a /home/user/tibco/be/5.6/examples/standard/FraudDetection -t fdapp -b buildah
     ```
+
+**Parent topic:** [Containerizing TIBCO BusinessEvents Application](Containerizing-TIBCO-BusinessEvents-Application)

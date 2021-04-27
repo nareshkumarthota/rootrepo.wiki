@@ -32,3 +32,5 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
   ```
   ./build_image.sh -i rms -s /home/user/tibco/be/5.6  -b buildah
   ```
+
+**Parent topic:** [Containerizing TIBCO BusinessEvents RMS](Containerizing-RMS)

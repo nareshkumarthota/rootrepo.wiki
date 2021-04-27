@@ -28,3 +28,5 @@ TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessE
   ```
   ./build_image.sh -i teagent -s /home/user/tibco/be/5.6 -t teagent:01 -b buildah
   ```
+
+**Parent topic:** [Containerizing TIBCO BusinessEvents Enterprise Administrator Agent](Containerizing-TIBCO-BusinessEvents-Enterprise-Administrator-Agent)

@@ -30,3 +30,5 @@ TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessE
   ```
 
 **Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).
+
+**Parent topic:** [Containerizing TIBCO BusinessEvents Enterprise Administrator Agent](Containerizing-TIBCO-BusinessEvents-Enterprise-Administrator-Agent)
