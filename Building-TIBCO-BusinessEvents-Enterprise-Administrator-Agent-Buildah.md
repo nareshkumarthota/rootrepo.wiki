@@ -12,7 +12,12 @@ TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessE
   **Syntax**:
 
   ```
-  build_image -i teagent -s <installers-directory/BE_HOME_location> [-t <teagent-image-name>:<teagent-image-version>] [-d <Dockerfile>]  -b <name-of-build-tool> [-h]
+  build_image -i teagent \
+  -s <installers-directory/BE_HOME_location> \
+  -t <teagent-image-name>:<teagent-image-version> \
+  -d <Dockerfile> \
+  -b <name-of-build-tool> \
+  -h
   ```
 - **Container Image by Using Software Installers**
 
@@ -21,7 +26,10 @@ TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessE
   **Example**:
 
   ```
-  ./build_image.sh -i teagent -s /home/user/tibco/installers -t teagent:01 -b buildah
+  ./build_image.sh -i teagent \
+  -s /home/user/tibco/installers \
+  -t teagent:01 \
+  -b buildah
   ```
 
 - **\(*Linux Only*\) Container Image by Using Existing TIBCO BusinessEvents Installation**
@@ -31,7 +39,10 @@ TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessE
   **Example**:
 
   ```
-  ./build_image.sh -i teagent -s /home/user/tibco/be/5.6 -t teagent:01 -b buildah
+  ./build_image.sh -i teagent \
+  -s /home/user/tibco/be/5.6 \
+  -t teagent:01 \
+  -b buildah
   ```
 
 **Parent topic:** [Containerizing TIBCO BusinessEvents Enterprise Administrator Agent](Containerizing-TIBCO-BusinessEvents-Enterprise-Administrator-Agent)

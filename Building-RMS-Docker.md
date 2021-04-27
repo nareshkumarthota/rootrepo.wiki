@@ -14,7 +14,12 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
   **Syntax:**
 
   ```
-  build_image -i rms -s <installers-directory/BE_HOME_location> [-a <rms-artifact-directory>] [-t <rms-image-name>:<rms-image-version>]  [-d <Dockerfile>] [-h]
+  build_image -i rms \
+  -s <installers-directory/BE_HOME_location> \
+  -a <rms-artifact-directory> \
+  -t <rms-image-name>:<rms-image-version> \
+  -d <Dockerfile> \
+  -h
   ```
   Note: If you have your own RMS EAR, CDD and any 3rd Party JAR files, place them to a folder that will be referenced as the `rms-artifact-directory` value. If you didn't use `-a` then default `RMS.cdd` and `RMS.ear` is used.
 
@@ -25,7 +30,8 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
   **Example:**
 
   ```
-  ./build_image.sh -i rms -s /home/user/tibco/installers
+  ./build_image.sh -i rms \
+  -s /home/user/tibco/installers
   ```
 
 - **\(*Windows and Linux Only*\) RMS Container Image by Using Existing TIBCO BusinessEvents Installation**
@@ -35,7 +41,8 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
   **Example:**
 
   ```
-  ./build_image.sh -i rms -s /home/user/tibco/be/5.6 -t rms.server:1.0
+  ./build_image.sh -i rms \
+  -s /home/user/tibco/be/5.6
   ```
 
 **Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).

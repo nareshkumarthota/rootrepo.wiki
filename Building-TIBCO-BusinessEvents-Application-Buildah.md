@@ -18,7 +18,14 @@ TIBCO BusinessEvents provides `build_image` script file to build a Container ima
   **Syntax:**
 
   ```
-  build_image -i app -s <installers-directory/BE_HOME_location> -a <apps-artifact-directory> -t <app-image-name>:<app-image-version> -b <name-of-build-tool> [--gv-provider <names-of-GV-providers>] [-d <Dockerfile>] [-h]
+  build_image -i app \
+  -s <installers-directory/BE_HOME_location> \
+  -a <apps-artifact-directory> \
+  -t <app-image-name>:<app-image-version> \
+  -b <name-of-build-tool> \
+  --gv-provider <names-of-GV-providers> \
+  -d <Dockerfile> \
+  -h
   ```
 
 -   **Using Software Installers**
@@ -28,7 +35,11 @@ TIBCO BusinessEvents provides `build_image` script file to build a Container ima
     **Example:**
 
     ```
-    ./build_image.sh -i app -s /home/user/tibco/installers -a /home/user/tibco/be/5.6/examples/standard/FraudDetection -t fdapp -b buildah
+    ./build_image.sh -i app \
+    -s /home/user/tibco/installers \
+    -a /home/user/tibco/be/5.6/examples/standard/FraudDetection \
+    -t fdapp \
+    -b buildah
     ```
 
 -   **Using Existing TIBCO BusinessEvents Installation**
@@ -38,7 +49,11 @@ TIBCO BusinessEvents provides `build_image` script file to build a Container ima
     **Example:**
 
     ```
-    ./build_image.sh -i app -s /home/user/tibco/be/5.6 -a /home/user/tibco/be/5.6/examples/standard/FraudDetection -t fdapp -b buildah
+    ./build_image.sh -i app \
+    -s /home/user/tibco/be/5.6 \
+    -a /home/user/tibco/be/5.6/examples/standard/FraudDetection \
+    -t fdapp \
+    -b buildah
     ```
 
 **Parent topic:** [Containerizing TIBCO BusinessEvents Application](Containerizing-TIBCO-BusinessEvents-Application)

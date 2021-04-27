@@ -30,7 +30,13 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
   **Syntax:**
 
   ```
-  build_image -i app -s <installers-directory/BE_HOME_location> -a <apps-artifact-directory> -t <app-image-name>:<app-image-version> [--gv-provider <names-of-GV-providers>] [-d <Dockerfile>] [-h]
+  build_image -i app \
+  -s <installers-directory/BE_HOME_location> \
+  -a <apps-artifact-directory> \
+  -t <app-image-name>:<app-image-version> \
+  --gv-provider <names-of-GV-providers> \
+  -d <Dockerfile> \
+  -h
   ```
 
 -   **Using Software Installers**
@@ -40,7 +46,10 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
     **Example:**
 
     ```
-    ./build_image.sh -i app -s /home/user/tibco/installers -a /home/user/tibco/be/5.6/examples/standard/FraudDetection -t fdapp
+    ./build_image.sh -i app \
+    -s /home/user/tibco/installers \
+    -a /home/user/tibco/be/5.6/examples/standard/FraudDetection \
+    -t fdapp
     ```
 
 -   **\(*Windows and Linux Only*\) Using Existing TIBCO BusinessEvents Installation**
@@ -50,7 +59,10 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
     **Example:**
 
     ```
-    ./build_image.sh -i app -s /home/user/tibco/be/5.6 -a /home/user/tibco/be/5.6/examples/standard/FraudDetection -t fdapp
+    ./build_image.sh -i app \
+    -s /home/user/tibco/be/5.6 \
+    -a /home/user/tibco/be/5.6/examples/standard/FraudDetection \
+    -t fdapp
     ```
 **Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).
 
@@ -68,7 +80,12 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
   **Syntax:**
 
   ```
-  build_image -i s2ibuilder -s <installers-directory/BE_HOME_location> -t <app-image-name>:<app-image-version> [--gv-provider <names-of-GV-providers>] [-d <Dockerfile>] [-h]
+  build_image -i s2ibuilder \
+  -s <installers-directory/BE_HOME_location> \
+  -t <app-image-name>:<app-image-version> \
+  --gv-provider <names-of-GV-providers> \
+  -d <Dockerfile> \
+  -h
   ```
 
 -   **Using Software Installers**
@@ -78,7 +95,10 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
     **Example:**
 
     ```
-    ./build_image.sh -i s2ibuilder -s /home/user/tibco/installers -a /home/user/tibco/be/5.6/examples/standard/FraudDetection -t fdapp
+    ./build_image.sh -i s2ibuilder \
+    -s /home/user/tibco/installers \
+    -a /home/user/tibco/be/5.6/examples/standard/FraudDetection \
+    -t fdapp
     ```
 
 -   **\(*Windows and Linux Only*\) Using Existing TIBCO BusinessEvents Installation**
@@ -88,7 +108,10 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
     **Example:**
 
     ```
-    ./build_image.sh -i s2ibuilder -s /home/user/tibco/be/5.6 -a /home/user/tibco/be/5.6/examples/standard/FraudDetection -t s2ibuilder:01
+    ./build_image.sh -i s2ibuilder \
+    -s /home/user/tibco/be/5.6 \
+    -a /home/user/tibco/be/5.6/examples/standard/FraudDetection \
+    -t s2ibuilder:01
     ```
 **Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).
 
@@ -98,13 +121,19 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
 
   ```
 
-  s2i build <apps-artifact-directory> <name of the builder image> <name of the application image>
+  s2i build \
+  <apps-artifact-directory> \
+  <name of the builder image> \
+  <name of the application image>
   ```
 
   **Example:**
 
   ```
-  s2i build /Users/test/Applications/FraudDetection/source s2ibuilder:01 fdopenshifts2i:01
+  s2i build \
+  /Users/test/Applications/FraudDetection/source \
+  s2ibuilder:01 \
+  fdopenshifts2i:01
   ```
 
 **Parent topic:** [Containerizing TIBCO BusinessEvents Application](Containerizing-TIBCO-BusinessEvents-Application)
