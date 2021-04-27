@@ -12,8 +12,8 @@ Where:
 -   `--net=<BRIDGE_NETWORK>` - Specify the name of the network bridge that you have created. This connects the container to the specified network.
 -   `-p <CONTAINER_PORT>:<HOST_PORT>` - \(Optional\) Specify the host port and container port that you want to map.
 -   `-v <LOCAL_DIRECTORIES>:<CONTAINER_DIRECTORIES>` - \(Optional\) Specify the path of the local directory that you want to mount to the container.
--   `<APPLICATION_IMAGE_NAME>` - Specify the name of the BusinessEvents application Docker image. If you want to use RMS, use the RMS Docker image name.
--   `<IMAGE_VERSION>`- \(Optional\) Specify the version of the specified Docker image.
+-   `<APPLICATION_IMAGE_NAME>` - Specify the name of the BusinessEvents application container image. If you want to use RMS, use the RMS container image name.
+-   `<IMAGE_VERSION>`- \(Optional\) Specify the version of the specified container image.
 -   `-e <ENVIRONMENT_VARIABLES>` - Use the `-e` option to set environment variables, as required, with syntax `VAR=Value`. You can use the following environmental variables at the run time.
     -   **`AS_DISCOVER_URL`**: Specify the discover URL, which enables members to discover each other in the network. For example:
 
@@ -87,7 +87,7 @@ Where:
         docker  run ... **–e  "DB_USERNAME=scott"** ...
         ```
 
-        **Note:** In order to update global variables during runtime, ensure that global variables are used in shared resources of the TIBCO BusinessEvents project. For example, to change database details at runtime without regenerating application Docker image, ensure that global variables are used in the JDBC shared resource.
+        **Note:** In order to update global variables during runtime, ensure that global variables are used in shared resources of the TIBCO BusinessEvents project. For example, to change database details at runtime without regenerating application container image, ensure that global variables are used in the JDBC shared resource.
 
 
 For more details about the `docker run` command, see [Docker Documentation](https://docs.docker.com/engine/reference/commandline/run/).

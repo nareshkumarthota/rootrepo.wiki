@@ -2,7 +2,7 @@ TIBCO BusinessEvents provides the Dockerfiles for creating container image of th
 
 The Dockerfiles for different platforms and components provided with TIBCO BusinessEvents to build container image by using either software installers or by using the existing TIBCO BusinessEvents installation. The following table lists Dockerfiles provided with the TIBCO BusinessEvents installation, along with the list of the script files that are using the Dockerfile and type of the container:
 
-|Files Location|Dockerfile|Platform|Used for Creating the Docker Image of|Associated Script File|
+|Files Location|Dockerfile|Platform|Used for Creating the container Image of|Associated Script File|
 |--------------|----------|--------|-------------------------------------|----------------------|
 |BE_HOME/cloud/docker/dockerfiles \(*For the Container image based on software installers*\)|Dockerfile|Ubuntu|TIBCO BusinessEvents application|build_image.sh|
 ||Dockerfile.rhel|Red Hat Enterprise Linux|TIBCO BusinessEvents application|build_image.sh|
@@ -16,7 +16,7 @@ The Dockerfiles for different platforms and components provided with TIBCO Busin
 ||Dockerfile-rms_fromtar.win|Microsoft Windows|Rule Management Server \(RMS\)|build_image.bat|
 ||Dockerfile-teagent_fromtar|Ubuntu|TIBCO BusinessEvents Enterprise Administrator Agent|build_image.sh|
 
-**Note:** When building the Red Hat Enterprise Linux based Docker image, update the dockerfile \(`Dockerfile.rhel`\) with your subscribed Red Hat Container image before running the Build script. In the Dockerfile, replace the `<RHEL_IMAGE>` placeholder with the Red Hat Enterprise Linux Container image name.
+**Note:** When building the Red Hat Enterprise Linux based container image, update the dockerfile \(`Dockerfile.rhel`\) with your subscribed Red Hat Container image before running the Build script. In the Dockerfile, replace the `<RHEL_IMAGE>` placeholder with the Red Hat Enterprise Linux Container image name.
 
 To use any other platform, update the Dockerfile with the platform details. For more information about Dockerfile structure, see [Docker Documentation](https://docs.docker.com/engine/reference/builder/).
 

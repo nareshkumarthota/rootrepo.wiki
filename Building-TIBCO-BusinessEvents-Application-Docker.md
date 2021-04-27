@@ -25,7 +25,7 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
 
   Copy BE Application EAR, CDD and any 3rd Party JAR files to a folder that will be referenced as the `apps-artifact-directory` value.
 
-  Go to the `BE_HOME/cloud/docker` folder and run the `build_image` application Docker image building script.
+  Go to the `BE_HOME/cloud/docker` folder and run the `build_image` script.
 
   **Syntax:**
 

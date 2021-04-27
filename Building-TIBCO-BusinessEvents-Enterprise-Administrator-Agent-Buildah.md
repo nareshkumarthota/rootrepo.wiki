@@ -1,4 +1,4 @@
-TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessEvents Enterprise Administrator Agent Docker image by using bundled Dockerfiles.
+TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessEvents Enterprise Administrator Agent container image by using bundled Dockerfiles.
 
 ### Prerequisites
   1. See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#preparing-for-tibco-businessevents-containerization)

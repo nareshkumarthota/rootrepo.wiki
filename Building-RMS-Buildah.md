@@ -25,7 +25,7 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
   ```
   Note: If you have your own RMS EAR, CDD and any 3rd Party JAR files, place them to a folder that will be referenced as the `rms-artifact-directory` value. If you didn't use `-a` then default `RMS.cdd` and `RMS.ear` is used.
 
-- **RMS Docker Image by Using Software Installers**
+- **RMS Container Image by Using Software Installers**
 
     The source type should be installers directory location to build rms image using the installers.
 
@@ -37,7 +37,7 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
   -b buildah
   ```
 
-- **RMS Docker Image by Using Existing TIBCO BusinessEvents Installation**
+- **RMS Container Image by Using Existing TIBCO BusinessEvents Installation**
 
      The source type should be BE_HOME location to build rms image from the installation.
 
