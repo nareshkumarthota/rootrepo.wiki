@@ -2,6 +2,11 @@ TIBCO BusinessEvents provides `build_image` script file to build a Container ima
 
 **Note:** When building the Red Hat Enterprise Linux based Container image, update the dockerfile \(`Dockerfile.rhel`\) with your subscribed Red Hat Container image before running the build script. In the Dockerfile, replace the `<RHEL_IMAGE>` placeholder with the Red Hat Enterprise Linux Container image name.
 
+### Prerequisites
+  1. See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#preparing-for-tibco-businessevents-containerization)
+  
+  2. See [Guidelines for building image with buildah](Guidelines-Using-Buildah)
+
 ### Procedure
 
 **Marshall application artifacts ready for build**

@@ -10,6 +10,11 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
 
 **Note:** When building the Red Hat Enterprise Linux based Container image, update the dockerfile \(`Dockerfile.rhel`\) with your subscribed Red Hat Container image before running the build script. In the Dockerfile, replace the `<RHEL_IMAGE>` placeholder with the Red Hat Enterprise Linux Container image name.
 
+### Prerequisites
+  1. See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#preparing-for-tibco-businessevents-containerization)
+  
+  2. See [Guidelines for building image with docker](Guidelines-Using-Docker)
+
 Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker documentation User Manual on how to share resources.
 
 ## Method One - Building BE Application image 

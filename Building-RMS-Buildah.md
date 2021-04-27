@@ -2,6 +2,11 @@ TIBCO BusinessEvents provides `build_image` script file to build the RMS Contain
 
 For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfiles for TIBCO BusinessEvents](Dockerfiles-for-TIBCO-BusinessEvents).
 
+### Prerequisites
+  1. See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#preparing-for-tibco-businessevents-containerization)
+  
+  2. See [Guidelines for building image with buildah](Guidelines-Using-Buildah)
+
 ### Procedure
 
   Go to the `BE_HOME/cloud/docker` folder and run the `build_image` script.
