@@ -9,11 +9,19 @@ By using the TIBCO BusinessEvents Container Image, you can run the TIBCO Busines
 1.  Execute the `run` command on the machine where you have created the container image.
 
     ```
-    docker run --net=<BRIDGE_NETWORK> -p <CONTAINER_PORT>:<HOST_PORT> -v <LOCAL_DIRECTORIES>:<CONTAINER_DIRECTORIES> -e <ENVIRONMENT_VARIABLES> <APPLICATION_IMAGE_NAME>:<IMAGE_VERSION>
+    docker run --net=<BRIDGE_NETWORK> \
+    -p <CONTAINER_PORT>:<HOST_PORT> \
+    -v <LOCAL_DIRECTORIES>:<CONTAINER_DIRECTORIES> \
+    -e <ENVIRONMENT_VARIABLES> \
+    <APPLICATION_IMAGE_NAME>:<IMAGE_VERSION>
     ```
     or
     ```
-    podman run --net=<BRIDGE_NETWORK> -p <CONTAINER_PORT>:<HOST_PORT> -v <LOCAL_DIRECTORIES>:<CONTAINER_DIRECTORIES> -e <ENVIRONMENT_VARIABLES> <APPLICATION_IMAGE_NAME>:<IMAGE_VERSION>
+    podman run --net=<BRIDGE_NETWORK> \
+    -p <CONTAINER_PORT>:<HOST_PORT> \
+    -v <LOCAL_DIRECTORIES>:<CONTAINER_DIRECTORIES> \
+    -e <ENVIRONMENT_VARIABLES> \
+    <APPLICATION_IMAGE_NAME>:<IMAGE_VERSION>
     ```
 
     For details about the `docker run` command options, see [Docker Run Command Reference](Docker-Run-Command-Reference). Same applies to `podman` as well.
