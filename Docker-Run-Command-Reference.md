@@ -1,10 +1,15 @@
 The `docker run` or `podman run` command is used for running TIBCO BusinessEvents components container image.
-Note: both `docker` or `podman` arguments are similar. You can replace docker with podman while running the container images.
+
+Note: both `docker` and `podman` arguments are similar. You can replace docker with podman while running the container images.
 
 ## Syntax
 
 ```
-docker run --net=<BRIDGE_NETWORK> -p <CONTAINER_PORT>:<HOST_PORT> -v <LOCAL_DIRECTORIES> -e <ENVIRONMENT_VARIABLES> <APPLICATION_IMAGE_NAME>:<IMAGE_VERSION>
+docker run --net=<BRIDGE_NETWORK> \
+-p <CONTAINER_PORT>:<HOST_PORT> \
+-v <LOCAL_DIRECTORIES> \
+-e <ENVIRONMENT_VARIABLES> \
+<APPLICATION_IMAGE_NAME>:<IMAGE_VERSION>
 ```
 
 Where:
@@ -18,7 +23,12 @@ Where:
     -   **`AS_DISCOVER_URL`**: Specify the discover URL, which enables members to discover each other in the network. For example:
 
         ```
-        docker run --net=simple-bridge --name=inference **-e AS_DISCOVER_URL=tcp://cache:50000** -e PU=default -p 8109:8109 fdcache:v01
+        docker run --net=simple-bridge \
+        --name=inference \
+        -e AS_DISCOVER_URL=tcp://cache:50000 \
+        -e PU=default \
+        -p 8109:8109 \
+        fdcache:v01
         ```
 
         Here the Docker name of the cache server "cacheagent" is used for the `AS_DISCOVER_URL` of the inference agent. The port number of `AS_DISCOVER_URL` must be set to `50000` as this is setup in the Docker scripts. As all agents running on the same Docker host can resolve Docker names to their IP addresses on the network, you can create clusters across instances on the same network.
@@ -26,19 +36,31 @@ Where:
     -   **`PU`**: Specify the processing unit that needs to be started. For example, running the application with "cache" as processing unit:
 
         ```
-        docker run --net=be_network --name=cacheagent **-e PU=cache** fdcache:v01
+        docker run --net=be_network \
+        --name=cacheagent \
+        -e PU=cache \
+        fdcache:v01
         ```
 
     -   **`LOG_LEVEL`**: Specify the override value for the predefined log level. You can specify comma-separated values for the log patterns required. If the `LOG_LEVEL` environment variable is not specified, the `log-config` of the CDD file is used. The pattern configurations are the same as the `log-config` of the CDD file. For example:
 
         ```
-        docker run --net=simple-bridge --name=cacheagent -e PU=cache **–e LOG_LEVEL=\*:debug** fdcache:v01
+        docker run --net=simple-bridge \
+        --name=cacheagent \
+        -e PU=cache \
+        –e LOG_LEVEL=\*:debug \
+        fdcache:v01
         ```
 
     -   **`DOCKER_HOST`**: Specify the host where the `docker run` command is executed. This environment variable is required for remote JMX connections to the running container. For example:
 
         ```
-        docker run --net=be_network --name=sample **–p 5555:5555** -e PU=default **–e DOCKER_HOST=10.97.123.56** sample:v01
+        docker run --net=be_network \
+        --name=sample \
+        -p 5555:5555 \
+        -e PU=default \
+        -e DOCKER_HOST=10.97.123.56 \
+        sample:v01
         ```
 
         **Note:** The default JMX port for engines running in Docker is `5555`. You must map this default port to the local port defined in the Dockerfile.
