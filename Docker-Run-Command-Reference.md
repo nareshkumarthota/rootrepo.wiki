@@ -1,6 +1,4 @@
-The `docker run` or `podman run` command is used for running TIBCO BusinessEvents components container image.
-
-Note: both `docker` and `podman` arguments are similar. You can replace docker with podman while running the container images.
+The `docker run` command is used for running TIBCO BusinessEvents components container image.
 
 ## Syntax
 
