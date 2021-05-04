@@ -6,8 +6,8 @@ By using the TIBCO BusinessEvents Container Image, you can run the TIBCO Busines
 ### Procedure
 1.  Run the TIBCO BusinessEvents application Container image using `docker`.
 
-    See [Running-TIBCO-BusinessEvents-Docker](Running-TIBCO-BusinessEvents-Docker)
+    See [Running TIBCO BusinessEvents With Docker](Running-TIBCO-BusinessEvents-Docker)
 
 2.  Run the TIBCO BusinessEvents application Container image using `podman`.
 
-    See [Running-TIBCO-BusinessEvents-Podman](Running-TIBCO-BusinessEvents-Podman)
+    See [Running TIBCO BusinessEvents With Podman](Running-TIBCO-BusinessEvents-Podman)

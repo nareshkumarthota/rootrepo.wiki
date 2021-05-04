@@ -23,4 +23,4 @@ By using the TIBCO BusinessEvents Container Image, you can run the TIBCO Busines
 podman run -p 8110:8110 -e PU=default "HOSTNAME=localhost" imagename:tag
 ```
 
-**Parent topic:** [Running-TIBCO-BusinessEvents](Running-TIBCO-BusinessEvents)
+**Parent topic:** [Running TIBCO BusinessEvents](Running-TIBCO-BusinessEvents)
