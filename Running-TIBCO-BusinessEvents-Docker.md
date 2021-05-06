@@ -35,7 +35,7 @@ Where:
         fdcache:v01
         ```
 
-        Here the Docker name of the cache server "cacheagent" is used for the `AS_DISCOVER_URL` of the inference agent. The port number of `AS_DISCOVER_URL` must be set to `50000` as this is setup in the Docker scripts. As all agents running on the same Docker host can resolve Docker names to their IP addresses on the network, you can create clusters across instances on the same network.
+        Here the container name of the cache server "cacheagent" is used for the `AS_DISCOVER_URL` of the inference agent. The port number of `AS_DISCOVER_URL` must be set to `50000` as this is setup in the Build scripts. As all agents running on the same host can resolve container names to their IP addresses on the network, you can create clusters across instances on the same network.
 
     -   **`PU`**: Specify the processing unit that needs to be started. For example, running the application with "cache" as processing unit:
 
@@ -67,7 +67,7 @@ Where:
         sample:v01
         ```
 
-        **Note:** The default JMX port for engines running in Docker is `5555`. You must map this default port to the local port defined in the Dockerfile.
+        **Note:** The default JMX port for engines is `5555`. You must map this default port to the local port defined in the Dockerfile.
 
     -   **`AS_PROXY_NODE`**: Specifies whether the container run as a proxy node. Set the value to true, to start the node in proxy mode. For example:
 
