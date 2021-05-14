@@ -52,6 +52,6 @@ Hit the application using the below url:
 | beinferencenodetask  | inference-node | IGNITE_DISCOVER_URL=becachenodeservice.local PU=default* FTL/REALM_SERVER=http://<FTL_SERVER_IP>:<FTL_PORT>** | beinferencenodeservice  | >=1 | 
 
 
-*If global variables are used for FTL, AS4, Mysql or any other configurations in the Tibco Business application, the values should be passed as Docker Environment variables during task creation.
+*If global variables are used for FTL, AS4, Mysql or any other configurations in the Tibco Business application, the values should be passed as Container Environment variables during task creation.
 
 ** FTL/REALM_SERVER is the Ftl global variable used for sample application.
