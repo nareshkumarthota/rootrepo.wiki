@@ -6,7 +6,7 @@ Amazon AWS uses the AWS Container Registry for securely building and deploying y
 Note: If you build your container image using `buildah` tool, similar to docker `login`,`tag`,`push` or `pull` commands same is available with `buildah` tool.
 
 ## Registry setup
-* Create the docker repository in AWS by running the following command:
+* Create the container image repository in AWS by running the following command:
 
 ```
 aws ecr create-repository --repository-name <repository-name>

@@ -68,7 +68,7 @@ Note: If you build your container image using `buildah` tool, similar to docker 
         kubectl patch serviceaccount default -p "{\"imagePullSecrets\": [{\"name\": \"<secret-name>\"}]}"
         ```
 
-# Docker container registry
+# container image registry
 We can use either Google Container Registry or VMware Harbor registry.
 
 ## Google Container Registry
