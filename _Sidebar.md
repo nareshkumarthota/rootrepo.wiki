@@ -15,7 +15,7 @@
     * [podman](Running-TIBCO-BusinessEvents-Podman)
   * [GV Framework](GV-Configuration-Framework)
     * [docker](GV-Configuration-Framework-Docker)
-    * [Buildah](GV-Configuration-Framework-Buildah)
+    * [buildah](GV-Configuration-Framework-Buildah)
   * [Multihost Clustering on AWS EC2 Using Docker](Setting-Up-BusinessEvents-Multihost-Clustering-on-Amazon-EC2-Instances-Using-Docker)
 * [Kubernetes](Kubernetes)
   * [Cluster Setup](TIBCO-BusinessEvents-on-Kubernetes)
