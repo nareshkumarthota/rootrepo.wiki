@@ -10,13 +10,19 @@ By using the TIBCO BusinessEvents Container Image, you can run the TIBCO Busines
 Execute the `run` command on the machine where you have created the container image.
 
 ```
-podman run -p <CONTAINER_PORT>:<HOST_PORT> \
+podman run --network=<network name> \
+-p <CONTAINER_PORT>:<HOST_PORT> \
 -v <LOCAL_DIRECTORIES>:<CONTAINER_DIRECTORIES> \
 -e <ENVIRONMENT_VARIABLES> \
 <APPLICATION_IMAGE_NAME>:<IMAGE_VERSION>
 ```
 Where:
 
+-   `--network=<network name>` - \(Optional\) Specify network name. Use `host` if you are running in root less mode or specify `name` of the network you created in case of root user mode.
+    Example:
+    ```
+    sudo podman create network <name of network>
+    ```
 -   `-p <CONTAINER_PORT>:<HOST_PORT>` - \(Optional\) Specify the host port and container port that you want to map.
 -   `-v <LOCAL_DIRECTORIES>:<CONTAINER_DIRECTORIES>` - \(Optional\) Specify the path of the local directory that you want to mount to the container.
 -   `<APPLICATION_IMAGE_NAME>` - Specify the name of the BusinessEvents application container image. If you want to use RMS, use the RMS container image name.
@@ -24,15 +30,21 @@ Where:
 -   `-e <ENVIRONMENT_VARIABLES>` - Use the `-e` option to set environment variables, as required, with syntax `VAR=Value`. You can use the following environmental variables at the run time.
     -   **`AS_DISCOVER_URL`**: Specify the discover URL, which enables members to discover each other in the network. For example:
 
+        Running cache agent in root less mode:
         ```
-        podman run --name=inference \
-        -e AS_DISCOVER_URL=tcp://cache:50000 \
-        -e PU=default \
-        -p 8109:8109 \
+        podman run --network=host \
+        -e PU=cache \
+        -e JMX_PORT=5556 \
+        -e ENGINE_NAME=be-engine-ascache \
         fdcache:v01
         ```
-
-        Here the container name of the cache server "cacheagent" is used for the `AS_DISCOVER_URL` of the inference agent. The port number of `AS_DISCOVER_URL` must be set to `50000` as this is setup in the Build scripts. As all agents running on the same host can resolve container names to their IP addresses on the network, you can create clusters across instances on the same network.
+        Running inferance agent in root less mode:
+        ```
+        podman run --network=host \
+        -e AS_DISCOVER_URL="tcp://127.0.0.1:50000" \
+        -e AS_LISTEN_PORT=51000 \        
+        fdcache:v01
+        ```
 
     -   **`PU`**: Specify the processing unit that needs to be started. For example, running the application with "cache" as processing unit:
 

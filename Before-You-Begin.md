@@ -31,7 +31,7 @@ Ensure that you have the following infrastructure in place:
     -   TIBCO ActiveSpaces \(Optional\)
     -   TIBCO FTL \(Optional\)
 
-    **Note:** You do not need to unzip the installer images.
+    **Note:** You do not need to unzip the installers.
 
     For more details, see the `Optional Software Requirements` section in *TIBCO BusinessEvents Installation Guide* at [TIBCO BusinessEvents Documentation](https://docs.tibco.com/products/tibco-businessevents-enterprise-edition) <br>
 

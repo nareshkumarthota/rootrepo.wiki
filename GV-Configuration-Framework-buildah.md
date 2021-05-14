@@ -1,12 +1,8 @@
-Your TIBCO BusinessEvents application deployed on a cloud platform can use global variables from gv configuration framework. This framework allows customers to configure and pull GV values from various end-stores (also referred as GV provider in this document) when running the BE application in container mode. Framework supports following types of GV providers:
-
-1. HTTP - Use this type when end-store has an http based API to access it. Example: AWS S3, Azure Blob, github, etc...
-2. Consul - Use this type when end-store is Consul
-3. Custom - Use this type to provide custom implementation to pull GV values from an end-store of user choice
-
 While building the BE application image, use `--gv-provider` flag to select GV provider type - `http`, `consul` OR `custom name`. To add more than one GV use comma separated format ex: `"consul,http"` . More details are available in their respective sections below.
 
 Note: While using multiple gv providers if same key/value pair present in gvs then key/value pair from last mentioned gv is considered.
+
+Install `Podman` tool from [here](https://podman.io/getting-started/installation).
 
 ## HTTP
 
@@ -18,7 +14,9 @@ Sample:
 ./build_image.sh \
 -i app \
 -s /home/user/tibco/installers \
+-a /path/to/app/location \
 --gv-provider http \
+-b buildah \
 -t fdhttp:latest
 ```
 
@@ -33,7 +31,7 @@ Following environment variables are applicable for this GV provider type:
 
 Sample run:
 ```sh
-docker run \
+podman run \
 -e GVP_HTTP_SERVER_URL="<SERVER_URL>" \
 -e GVP_HTTP_HEADERS="Authorization:token 9222c5cf6e380ba1395e9d8acce8764265f85933,Content-Type:application/json" \
 -p 8108:8108 --name=fdhttpgit fdhttp:latest
@@ -43,7 +41,7 @@ docker run \
 
 Sample run:
 ```sh
-docker run \
+podman run \
 -e GVP_HTTP_SERVER_URL="<SERVER_URL>" \
 -e GVP_HTTP_HEADERS="x-ms-date: $(date -u)" \
 -p 8108:8108 --name=fdhttpazure fdhttp:latest
@@ -80,7 +78,9 @@ Sample:
 ./build_image.sh \
 -i app \
 -s /home/user/tibco/installers \
+-a /path/to/app/location \
 --gv-provider consul \
+-b buildah \
 -t fdconsul:latest
 ```
 
@@ -92,7 +92,7 @@ Following environment variables are applicable for this GV provider type:
 
 Sample run:
 ```sh
-docker run \
+podman run \
 -e "CONSUL_SERVER_URL=http://consul:8500" \
 -e "BE_APP_NAME=FraudDetection" \
 -e "APP_CONFIG_PROFILE=default" \
@@ -103,7 +103,7 @@ Sample run(Secured Consul Server):
 The `CONSUL_CACERT`, `CONSUL_CLIENT_CERT`, and `CONSUL_CLIENT_KEY` environment variables are only required for the secured Consul server.
 
 ```sh
-docker run \
+podman run \
 -e "CONSUL_SERVER_URL=http://consul:8500" \
 -e "BE_APP_NAME=FraudDetection" \
 -e "APP_CONFIG_PROFILE=default" \
@@ -136,7 +136,9 @@ Sample:
 ./build_image.sh \
 -i app \
 -s /home/user/tibco/installers \
+-a /path/to/app/location \
 --gv-provider CUSTOM_PROVIDER \
+-b buildah \
 -t fdcustom:latest
 ```
 
@@ -156,7 +158,9 @@ Sample command to build BE app image which uses `aws` GV provider:
 ./build_image.sh \
 -i app \
 -s /home/user/tibco/installers \
+-a /path/to/app/location \
 --gv-provider aws \
+-b buildah \
 -t fdcustom:latest
 ```
 
@@ -164,7 +168,7 @@ Sample command to build BE app image which uses `aws` GV provider:
 
 Sample run command to pull GVs from AWS Secrets Manager:
 ```sh
-docker run \
+podman run \
 -e AWS_ACCESS_KEY_ID=<AWS ACCESS ID> \
 -e AWS_SECRET_ACCESS_KEY=<AWS SECRET> \
 -e AWS_DEFAULT_REGION=<REGION> \
@@ -174,3 +178,5 @@ docker run \
 ```
 
 Note: This GV provider can be easily updated to pull GVs from `S3`. Uncomment the section "Read GV values from AWS S3 into JSON_FILE" and comment "Read GV values from AWS Secrets Manager into JSON_FILE" in `be-tools/cloud/docker/gvproviders/custom/aws/run.sh`. Also update environment variable's validations and echo statements accordingly.
+
+**Parent topic:** [GV Framework Usage](GV-Configuration-Framework)
