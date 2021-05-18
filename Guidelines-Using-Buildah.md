@@ -5,4 +5,5 @@ Before moving to containerizing make sure to follow below points:
 
 -   `s2ibuilder` Image is not supported with `buildah` tool.
 
-**Parent topic:** [Containerize TIBCO BusinessEvents](Containerize-TIBCO-BusinessEvents#containerizing-tibco-businessevents-application-and-components)
+
+**Parent topic:** [Building TIBCO BusinessEvents using buildah](Building-TIBCO-BusinessEvents-Buildah)

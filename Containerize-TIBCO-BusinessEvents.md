@@ -48,11 +48,9 @@ Usage: build_image.sh
 * If you are building from a Windows machine behind a firewall, you may see error like - "Unable to connect to
 the remote server". In such case you need to configure your firewall to allow all traffic on the nat virtual adapter which is only used by containers
 
-## Containerizing TIBCO BusinessEvents Application and Components
+### See Next:
 
-To Containerize TIBCO BusinessEvents components, see the following topics:
-
--   [Building TIBCO BusinessEvents Application](Containerizing-TIBCO-BusinessEvents-Application)
+-   [Building TIBCO BusinessEvents](Build-TIBCO-BusinessEvents)
 -   [Running BE in local](Running-TIBCO-BusinessEvents)
 -   [Using GV Configuration Framework](GV-Configuration-Framework)
 -   [Multihost Clustering on AWS EC2 Using Docker](Setting-Up-BusinessEvents-Multihost-Clustering-on-Amazon-EC2-Instances-Using-Docker)

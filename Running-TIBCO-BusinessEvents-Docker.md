@@ -1,7 +1,7 @@
 By using the TIBCO BusinessEvents Container Image, you can run the TIBCO BusinessEvents components in `Docker`.
 
 ### Prerequisites
--   Build the TIBCO BusinessEvents components container image. See [Containerize TIBCO BusinessEvents](Containerize-TIBCO-BusinessEvents#containerizing-tibco-businessevents-application-and-components).
+-   Build the TIBCO BusinessEvents components container image. See [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents-Docker).
 
 -   \(Linux containers only\) Ensure that a network bridge exists for internal communication between Container images. You can use the `docker network create` command to create the network bridge. For details about the command, see [Docker Documentation](https://docs.docker.com/v17.12/engine/reference/commandline/network_create/).
 

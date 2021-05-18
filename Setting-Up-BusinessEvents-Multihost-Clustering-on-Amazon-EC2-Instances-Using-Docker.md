@@ -4,7 +4,7 @@ You can set up BusinessEvents multihost clustering on Amazon Elastic Compute Clo
 ### Prerequisites
 
 -   An Amazon Web Services \(AWS\) account. Refer to the Amazon EC2 [documentation](https://aws.amazon.com/documentation/ec2/) to learn Amazon EC2 concepts and how to use the Amazon EC2 console.
--   TIBCO BusinessEvents application image. See [Containerize TIBCO BusinessEvents](Containerize-TIBCO-BusinessEvents) for more details on running TIBCO BusinessEvents on Docker.
+-   TIBCO BusinessEvents application container image. See [Building TIBCO BusinessEvents Application](Building-TIBCO-BusinessEvents-Application-Docker).
 -   \(Optional\) Docker Hub registry account or any other Docker registry account. Refer [docker](https://docs.docker.com/) to learn more about Docker.
 -   Weave Net for multihost docker networking. Refer to the Weave Net [documentation](https://www.weave.works/docs/net/latest/features/) to learn on how to use Weave Net and how to integrate with Docker.
 -   Amazon Elastic File System configuration \(EFS\) for shared-nothing persistence. Refer [Amazon EFS documentation](https://aws.amazon.com/documentation/efs/) to learn about Amazon EFS concepts and configurations.
@@ -17,3 +17,6 @@ You can set up BusinessEvents multihost clustering on Amazon Elastic Compute Clo
 2.  [Configuring Amazon RDS for Shared All Persistence](Configuring-Amazon-RDS-for-Shared-All-Persistence)  
 
 3.  [Configuring Amazon EFS for Shared Nothing Persistence](Configuring-Amazon-EFS-for-Shared-Nothing-Persistence)
+
+
+**Parent topic:** [Containerize TIBCO BusinessEvents](Containerize-TIBCO-BusinessEvents)

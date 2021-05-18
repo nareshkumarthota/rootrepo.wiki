@@ -9,4 +9,6 @@ Before moving to containerizing make sure to follow below points:
 
 -   Openshift's Source-to-image toolkit can be downloaded from [here](https://github.com/openshift/source-to-image#installation). This toolkit is used to build TIBCO BusinessEvents application image from TIBCO BusinessEvents S2I Builder image.
 
-**Parent topic:** [Containerize TIBCO BusinessEvents](Containerize-TIBCO-BusinessEvents#containerizing-tibco-businessevents-application-and-components)
+
+
+**Parent topic:** [Building TIBCO BusinessEvents using docker](Building-TIBCO-BusinessEvents-Docker)
