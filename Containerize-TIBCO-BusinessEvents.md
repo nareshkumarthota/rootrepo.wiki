@@ -11,8 +11,6 @@ TIBCO BusinessEvents provides the `build_image` script for building images of TI
 -   `rms` - To build the Container image for RMS.
 -   `teagent` - To build the Container image for TIBCO BusinessEvents Enterprise Administrator Agent.
 
-`build_image` script uses the platform-specific Dockerfiles bundled with TIBCO BusinessEvents at BE_HOME\cloud\docker\dockerfiles. For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfiles for TIBCO BusinessEvents](Dockerfiles-for-TIBCO-BusinessEvents).
-
 ```sh
 Usage: build_image.sh
 
@@ -54,7 +52,7 @@ the remote server". In such case you need to configure your firewall to allow al
 
 To Containerize TIBCO BusinessEvents components, see the following topics:
 
--   [Containerizing TIBCO BusinessEvents Application](Containerizing-TIBCO-BusinessEvents-Application)
--   [Containerizing TIBCO BusinessEvents RMS](Containerizing-RMS)
--   [Containerizing TIBCO BusinessEvents Enterprise Administrator Agent](Containerizing-TIBCO-BusinessEvents-Enterprise-Administrator-Agent)
+-   [Building TIBCO BusinessEvents Application](Containerizing-TIBCO-BusinessEvents-Application)
 -   [Running BE in local](Running-TIBCO-BusinessEvents)
+-   [Using GV Configuration Framework](GV-Configuration-Framework)
+-   [Multihost Clustering on AWS EC2 Using Docker](Setting-Up-BusinessEvents-Multihost-Clustering-on-Amazon-EC2-Instances-Using-Docker)
