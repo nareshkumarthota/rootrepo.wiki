@@ -1,9 +1,7 @@
 TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessEvents Enterprise Administrator Agent container image by using bundled Dockerfiles.
 
 ### Prerequisites
-  1. See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#preparing-for-tibco-businessevents-containerization)
-  
-  2. See [Guidelines for building image with docker](Guidelines-Using-Docker)
+- Check the complete information provided in [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents).
 
 ### Procedure
 
@@ -16,25 +14,35 @@ TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessE
   -s <installers-directory/BE_HOME_location> \
   -t <teagent-image-name>:<teagent-image-version> \
   -d <Dockerfile> \
-  -h
+  -b <name-of-build-tool>
   ```
 - **Container Image by Using Software Installers**
 
     The source type should be installers directory location to build teagent image using the installers.
 
-  **Example**:
+  **Example Using Docker**:
 
   ```
   ./build_image.sh -i teagent \
   -s /home/user/tibco/installers \
   -t teagent:01
   ```
+  **Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).
+  
+  **Example Using Buildah**:
+
+  ```
+  ./build_image.sh -i teagent \
+  -s /home/user/tibco/installers \
+  -t teagent:01 \
+  -b buildah
+  ```
 
 - **\(*Linux Only*\) Container Image by Using Existing TIBCO BusinessEvents Installation**
 
      The source type should be BE_HOME location to build teagent image from the installation.
 
-  **Example**:
+  **Example Using Docker**:
 
   ```
   ./build_image.sh -i teagent \
@@ -42,6 +50,15 @@ TIBCO BusinessEvents provides `build_image` script file to build TIBCO BusinessE
   -t teagent:01
   ```
 
-**Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).
+  **Example Using Buildah**:
 
-**Parent topic:** [Containerizing TIBCO BusinessEvents Enterprise Administrator Agent](Containerizing-TIBCO-BusinessEvents-Enterprise-Administrator-Agent)
+  ```
+  ./build_image.sh -i teagent \
+  -s /home/user/tibco/be/5.6 \
+  -t teagent:01 \
+  -b buildah
+  ```
+
+**Next Topic:** [Running TIBCO BusinessEvents](Running-TIBCO-BusinessEvents)
+
+**Parent Topic:** [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents)

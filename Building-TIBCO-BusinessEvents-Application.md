@@ -1,25 +1,22 @@
-TIBCO BusinessEvents provides `build_image` script file to build a Container image of the TIBCO BusinessEvents application by using bundled Dockerfiles.
+TIBCO BusinessEvents provides `build_image` script file to build a Container image of the TIBCO BusinessEvents application by using bundled Dockerfiles. Dockerfiles are available in `BE_HOME/cloud/docker/dockerfiles` folder.
+
+**Note:** When building the Red Hat Enterprise Linux based Container image, update the dockerfile \(`Dockerfile.rhel`\) with your subscribed Red Hat Container image before running the build script. In the Dockerfile, replace the `<RHEL_IMAGE>` placeholder with the Red Hat Enterprise Linux Container image name.
 
 You can build the Container image by two methods: 
 
 1) Building Application image using BE cloud tools + downloaded software installers/installed BE product + Application artifacts
 
 2) Building S2i assemble image Using BE cloud tools + downloaded software installers/installed BE product + Source-to-Image (s2i) toolkit + Application artifacts
- 
-For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfiles for TIBCO BusinessEvents](Dockerfiles-for-TIBCO-BusinessEvents).
-
-**Note:** When building the Red Hat Enterprise Linux based Container image, update the dockerfile \(`Dockerfile.rhel`\) with your subscribed Red Hat Container image before running the build script. In the Dockerfile, replace the `<RHEL_IMAGE>` placeholder with the Red Hat Enterprise Linux Container image name.
 
 ### Prerequisites
-  1. See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#preparing-for-tibco-businessevents-containerization)
-  
-  2. See [Guidelines for building image with docker](Guidelines-Using-Docker)
+- Check the complete information provided in [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents).
 
 Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker documentation User Manual on how to share resources.
 
-## Method One - Building BE Application image 
 
 ### Procedure
+
+#### Method One - Building BE Application image
 
 **Marshall application artifacts ready for build**
 
@@ -36,15 +33,14 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
   -t <app-image-name>:<app-image-version> \
   --gv-provider <names-of-GV-providers> \
   -d <Dockerfile> \
-  -h
+  -b <name-of-build-tool>
   ```
 
 -   **Using Software Installers**
     
     The source type should be installers directory location to build image using the installers.
     
-    **Example:**
-
+    **Example Using Docker**
     ```
     ./build_image.sh -i app \
     -s /home/user/tibco/installers \
@@ -52,11 +48,22 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
     -t fdapp
     ```
 
+    **Example Using Buildah**
+    ```
+    ./build_image.sh -i app \
+    -s /home/user/tibco/installers \
+    -a /home/user/tibco/be/5.6/examples/standard/FraudDetection \
+    -b buildah \
+    -t fdapp
+    ```
+    **Note:** `buildah` supported only in linux
+
+
 -   **\(*Windows and Linux Only*\) Using Existing TIBCO BusinessEvents Installation**
 
      The source type should be BE_HOME location to build image from the installation.
 
-    **Example:**
+    **Example Using Docker**
 
     ```
     ./build_image.sh -i app \
@@ -64,12 +71,22 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
     -a /home/user/tibco/be/5.6/examples/standard/FraudDetection \
     -t fdapp
     ```
-**Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).
+    **Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).
+
+    **Example Using Buildah(Linux Only)**
+
+    ```
+    ./build_image.sh -i app \
+    -s /home/user/tibco/be/5.6 \
+    -a /home/user/tibco/be/5.6/examples/standard/FraudDetection \
+    -b buildah \
+    -t fdapp
+    ```
 
 
-## Method Two - Building using Source-to-Image (s2i) toolkit
+#### Method Two - Building using Source-to-Image (s2i) toolkit
 
-### Procedure
+This method is applicable only with `docker` build tool.
 
 **Marshall application artifacts ready for build**
 
@@ -84,8 +101,7 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
   -s <installers-directory/BE_HOME_location> \
   -t <app-image-name>:<app-image-version> \
   --gv-provider <names-of-GV-providers> \
-  -d <Dockerfile> \
-  -h
+  -d <Dockerfile>
   ```
 
 -   **Using Software Installers**
@@ -136,4 +152,6 @@ Share `BE_HOME/cloud/docker/tests` folder with the Docker Daemon. See Docker doc
   fdopenshifts2i:01
   ```
 
-**Parent topic:** [Containerizing TIBCO BusinessEvents Application](Containerizing-TIBCO-BusinessEvents-Application)
+**Next Topic:** [Running TIBCO BusinessEvents Application](Running-TIBCO-BusinessEvents-Application)
+
+**Parent Topic:** [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents)

@@ -1,11 +1,7 @@
 TIBCO BusinessEvents provides `build_image` script file to build the RMS Container image by using bundled Dockerfiles. You can build the Container image either by using existing TIBCO BusinessEvents installation \(BE_HOME\) from your computer or by using the software installer of TIBCO BusinessEvents and other required products.
 
-For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfiles for TIBCO BusinessEvents](Dockerfiles-for-TIBCO-BusinessEvents).
-
 ### Prerequisites
-  1. See [Preparing for TIBCO BusinessEvents Containerization](Before-You-Begin#preparing-for-tibco-businessevents-containerization)
-  
-  2. See [Guidelines for building image with buildah](Guidelines-Using-Buildah)
+- Check the complete information provided in [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents).
 
 ### Procedure
 
@@ -17,11 +13,9 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
   build_image -i rms \
   -s <installers-directory/BE_HOME_location> \
   -a <rms-artifact-directory> \
-  -t <rms-image-name>:<rms-image-version>  \
+  -t <rms-image-name>:<rms-image-version> \
   -d <Dockerfile> \
-  -b <name-of-build-tool> \
-  --gv-provider <names-of-GV-providers> \
-  -h
+  -b <name-of-build-tool>
   ```
   Note: If you have your own RMS EAR, CDD and any 3rd Party JAR files, place them to a folder that will be referenced as the `rms-artifact-directory` value. If you didn't use `-a` then default `RMS.cdd` and `RMS.ear` is used.
 
@@ -29,24 +23,41 @@ For details about Dockerfiles provided with TIBCO BusinessEvents, see [Dockerfil
 
     The source type should be installers directory location to build rms image using the installers.
 
-  **Example:**
+  **Example Using Docker**
 
   ```
   ./build_image.sh -i rms \
-  -s /home/user/tibco/installers  \
+  -s /home/user/tibco/installers
+  ```
+
+  **Example Using Buildah**
+
+  ```
+  ./build_image.sh -i rms \
+  -s /home/user/tibco/installers \
   -b buildah
   ```
 
-- **RMS Container Image by Using Existing TIBCO BusinessEvents Installation**
+- **\(*Windows and Linux Only*\) RMS Container Image by Using Existing TIBCO BusinessEvents Installation**
 
      The source type should be BE_HOME location to build rms image from the installation.
 
-  **Example:**
+  **Example Using Docker**
 
   ```
   ./build_image.sh -i rms \
-  -s /home/user/tibco/be/5.6  \
+  -s /home/user/tibco/be/5.6
+  ```
+  **Note:** For the Windows platform, use `build_image.bat` script and enclose all arguments in double quotes \("\).
+  
+  **Example Using Buildah(Linux Only)**
+
+  ```
+  ./build_image.sh -i rms \
+  -s /home/user/tibco/be/5.6 \
   -b buildah
   ```
 
-**Parent topic:** [Containerizing TIBCO BusinessEvents RMS](Containerizing-RMS)
+**Next Topic:** [Running TIBCO BusinessEvents RMS](Running-TIBCO-BusinessEvents-RMS)
+
+**Parent Topic:** [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents)
