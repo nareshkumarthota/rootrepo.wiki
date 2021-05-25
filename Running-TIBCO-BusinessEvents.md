@@ -3,7 +3,7 @@ By using the TIBCO BusinessEvents Container Image, you can run in `Docker` or `P
 ### Prerequisites
 -   Build the TIBCO BusinessEvent Components. See [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents).
 
--   If you choose to run Container Image with `podman`. Install `podman` tool from [here](https://podman.io/getting-started/installation).
+-   If you choose to run Container Image with `podman` Install from [here](https://podman.io/getting-started/installation).
 
 ### Procedure
 
@@ -163,15 +163,11 @@ Runtime Options:
 
 For more details about the `docker run` command, see [Docker Documentation](https://docs.docker.com/engine/reference/commandline/run/). Details about `podman run` command, see [Podman Documentation](http://docs.podman.io/en/latest/markdown/podman-run.1.html).
 
-### Examples
+### Details for running each component
 
-1.  Run the TIBCO BusinessEvents Application Container Image.
+1.  [Running TIBCO BusinessEvents Application](Running-TIBCO-BusinessEvents-Application)
 
-    See [Running TIBCO BusinessEvents Application](Running-TIBCO-BusinessEvents-Application)
-
-2.  Run the TIBCO BusinessEvents RMS Container Image.
-
-    See [Running TIBCO BusinessEvents RMS](Running-TIBCO-BusinessEvents-RMS)
+2.  [Running TIBCO BusinessEvents RMS](Running-TIBCO-BusinessEvents-RMS)
 
 
 **Parent topic:** [Containerize TIBCO BusinessEvents](Containerize-TIBCO-BusinessEvents)

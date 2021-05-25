@@ -68,7 +68,7 @@ be6dascache:v1
 
 Example Using Buildah and Podman:
 
-With podman we cna create network only in root user mode. If you like to runin root less mode you can use default network `host`.
+With podman we can create network only in root user mode. If you like to run in root less mode you can use default network `host`.
 
 Rootless Mode:
 

@@ -6,7 +6,7 @@ Your TIBCO BusinessEvents application deployed on a cloud platform can use globa
 
 While building the BE application image, use `--gv-provider` flag to select GV provider type - `http`, `consul` OR `custom name`. To add more than one GV use comma separated format ex: `"consul,http"`. While using multiple gv providers if same key/value pair present in gvs then key/value pair from last mentioned gv is considered. More details are available in their respective sections below.
 
-Note: Below sample commands are given for `docker`. Same can be worked for `buildah` in case of building image and `podman` for running the image.
+Note: Sample commands are given for `docker`. If you are using `buildah` replace `docker` with `buildah` in build commands. You can run with `podman` by simply replacing `docker` with `podman` command in all run commands.
 
 ## HTTP
 
