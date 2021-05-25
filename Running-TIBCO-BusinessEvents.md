@@ -1,4 +1,4 @@
-By using the TIBCO BusinessEvents Container Image, you can run in `Docker` or `Podman`. Complete information about `podman` is available [here](https://podman.readthedocs.io/en/latest/index.html).
+You can use `Docker` or `Podman` for running the TIBCO BusinessEvents Container Image.
 
 ### Prerequisites
 -   Build the TIBCO BusinessEvent Components. See [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents).

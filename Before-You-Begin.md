@@ -1,6 +1,6 @@
 You can containerize a TIBCO BusinessEvents application by using OCI container tool `docker` or `buildah`. You can also run the containerized TIBCO BusinessEvents application in a Kubernetes cluster on the cloud platform of your choice.
 
-These scripts have been tested on TIBCO BusinessEvents versions 5.6 and 6.x
+These scripts will work from TIBCO BusinessEvents Version 5.6 onwards.
 
 ## Concepts
 
@@ -8,6 +8,7 @@ Before you begin, you must be familiar with the following concepts and services:
 
 -   Docker concepts. See [Docker Documentation](https://docs.docker.com/).
 -   Buildah concepts. See [Buildah Documentation](https://buildah.io/).
+-   Podman concepts. See [Podman Documentation](https://podman.io/).
 -   Kubernetes concepts. See [Kubernetes Documentation](https://kubernetes.io/docs/home/).
 -   Administration knowledge of the cloud platform and the service that you want to use:
     -   [Amazon Web Services \(AWS\)](https://docs.aws.amazon.com/)
@@ -25,7 +26,7 @@ Ensure that you have the following infrastructure in place:
 
     **Note:** When building image from local installation, it is assumed that the `cloud` folder from GitHub is downloaded at BE_HOME and merged with the existing BE_HOME/cloud folder.
 
--   Copy the necessary installer ZIP files to a directory where the build scripts can reference from (i.e. /home/tibco/installers). You will need the following software installers:
+-   When building image using installers, Copy the necessary installer ZIP files to a directory where the build scripts can reference from (i.e. /home/tibco/installers). You will need the following software installers:
     -   TIBCO BusinessEvents
     -   TIBCO BusinessEvents add-ons \(Optional\)
     -   TIBCO ActiveSpaces \(Optional\)
@@ -38,6 +39,6 @@ Ensure that you have the following infrastructure in place:
 
     **Note** **\(macOS only\)**: <br>
     On the macOS platform, you can build only Linux containers. To build a Container image on macOS, you must store the TIBCO BusinessEvents Linux installer ZIP file \(`TIB_businessevents-enterprise_<version>_linux26gl25_x86_64.zip`\) on your computer instead of the macOS installer ZIP file. Similarly, if your application uses TIBCO BusinessEvents add-ons \(OR\) TIBCO ActiveSpaces \(OR\) TIBCO FTL, download respective Linux installers on your computer.
-- When building image from local installation, build script looks for FTL_HOME, ACTIVESPACES_HOME & AS_HOME in the `be-engine.tra`, If they are defined with valid paths, respective artefacts are copied into the image. If you want to include/exclude any of them in the docker image make sure the path is updated/emptied properly for the respective field. In case of rms image, scripts will check for home path from `be-rms.tra`.
+- When building image from local installation, build script looks for FTL_HOME, ACTIVESPACES_HOME & AS_HOME in the `be-engine.tra`, If they are defined with valid paths, respective artifacts are copied into the image. If you want to include/exclude any of them in the docker image make sure the path is updated/emptied properly for the respective field. In case of rms image, scripts will check for home path from `be-rms.tra`.
 -   \(Optional\) For monitoring TIBCO BusinessEvents applications, install TIBCO Enterprise Administrator with the latest hotfix. For installation instructions, see [TIBCO Enterprise Administrator documentation](https://docs.tibco.com/products/tibco-enterprise-administrator).
 -   If you are running the application in a Kubernetes cluster on a cloud platform, ensure that you have an active account on that cloud platform.
