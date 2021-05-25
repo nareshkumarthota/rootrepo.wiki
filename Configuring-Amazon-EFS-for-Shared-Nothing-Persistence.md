@@ -45,7 +45,7 @@
 
 9.  Create BusinessEvents application container image locally on any machine and push it to docker registry.
 
-    See [Containerizing TIBCO BusinessEvents Application in Docker](Containerizing-TIBCO-BusinessEvents-Application-in-Docker) for more details on how to do it.
+    See [Building TIBCO BusinessEvents](Building-TIBCO-BusinessEvents) for more details on how to do it.
 
 10. Pull this BusinessEvents application container image on all Amazon EC2 instances.
 
