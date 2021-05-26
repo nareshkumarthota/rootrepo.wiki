@@ -9,7 +9,7 @@ This document describes how to deploy a `TIBCO BusinessEvents` application conta
 
 Note: We have tried on `Azure` cloud platform with [Small Footprint TAS for VMs](https://docs.pivotal.io/application-service/2-11/operating/small-footprint.html) which is a repackaging of the `TAS for VMs` components into a smaller deployment with fewer virtual machines (VMs), however steps outlined in this document should work similarly with other cloud providers as well as `TAS for VMs`.
 * Install [Cloud Foundry Command Line Interface (cf CLI)](https://docs.pivotal.io/application-service/2-11/cf-cli/install-go-cli.html) on your local machine which is used to interact with Cloud Foundry environment i.e. `TAS for VMs`
-* `TIBCO BusinessEvents` application container image. For more information refer to [Building TIBCO BusinessEvents Application Docker Image](https://github.com/TIBCOSoftware/be-tools/wiki/Building-TIBCO-BusinessEvents-Application-Docker-Image). Once you build the `TIBCO BusinessEvents` application container image, make sure to push the same on to preferred cloud Container Registry.
+* `TIBCO BusinessEvents` application container image. For more information refer to [Building TIBCO BusinessEvents Application Docker Image](Building-TIBCO-BusinessEvents-Application). Once you build the `TIBCO BusinessEvents` application container image, make sure to push the same on to preferred cloud Container Registry.
 
 ## Setup
 
