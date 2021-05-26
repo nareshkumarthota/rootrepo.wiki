@@ -92,8 +92,8 @@ cf add-network-policy inference cache --port 47500-47510 --protocol tcp
 
 ### Examples
 
-* Activespaces application with multiple cache nodes using Backing store. Refer [here](https://github.com/TIBCOSoftware/be-tools/blob/feature-cloud-foundry/cloud/pcf/examples/as2store.md).
-* Ignite application with multiple cache nodes using Activespaces store. Refer [here](https://github.com/TIBCOSoftware/be-tools/blob/feature-cloud-foundry/cloud/pcf/examples/igniteas4.md).
+* Activespaces application with multiple cache nodes using Backing store. Refer [here](Activespaces-multiple-cache-nodes-Backing-store.md).
+* Ignite application with multiple cache nodes using Activespaces store. Refer [here](Ignite-multiple-cache-nodes-activespaces-store.md).
 
 ## Testing
 

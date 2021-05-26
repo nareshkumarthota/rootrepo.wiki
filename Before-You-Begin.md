@@ -16,6 +16,7 @@ Before you begin, you must be familiar with the following concepts and services:
     -   [Red Hat OpenShift Container Platform](https://access.redhat.com/documentation/en-us/openshift_container_platform/)
     -   [Google Cloud Platform \(GCP\)](https://cloud.google.com/docs/) and [Pivotal Container Service \(PKS\)](https://docs.pivotal.io/runtimes/pks)
     -   [Oracle Cloud Infrastructure \(OCI\)](https://docs.cloud.oracle.com/en-us/iaas/Content/home.htm)
+-   Pivotal Cloud Foundry concepts. See [TAS Documentation](https://docs.pivotal.io/application-service/2-11/concepts/index.html).
 
 ## Preparing for TIBCO BusinessEvents Containerization
 
