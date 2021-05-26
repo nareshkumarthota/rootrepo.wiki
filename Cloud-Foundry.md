@@ -43,7 +43,7 @@ Note: We have tried on `Azure` cloud platform with [Small Footprint TAS for VMs]
 1. Clone the repo:
      ```sh
      git clone https://github.com/TIBCOSoftware/be-tools.git
-     cd be-tools/cloud/pcf
+     cd be-tools/cloud/cloud-foundry
      ```
      
 2. Add required environment variables for your BE image in manifest.yml file in both cache and inference env sections. Ex:For FTL cluster update 

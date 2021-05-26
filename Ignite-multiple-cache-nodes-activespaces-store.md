@@ -7,7 +7,7 @@ This page describes deployment steps for Ignite cluster cache Activespaces store
 1. Clone the repo:
      ```sh
      git clone https://github.com/TIBCOSoftware/be-tools.git
-     cd be-tools/cloud/pcf/examples
+     cd be-tools/cloud/cloud-foundry/examples
      ```
      
 2. Update environment variables for your BE image in igniteas4.yml file in both cache and inference env sections.
@@ -43,4 +43,4 @@ cf add-network-policy inference cache-1 --port 47100-47510 --protocol tcp
 
 ## Testing
 
-Refer to [here](https://github.com/nareshkumarthota/rootrepo/wiki/Pivotal-Cloud-Foundry#testing).
+Refer to [here](Cloud-Foundry#testing).

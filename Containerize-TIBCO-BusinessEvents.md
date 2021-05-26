@@ -15,4 +15,4 @@ Various details regarding containerizing BE are explained in below links:
 ### Next Topics:
 
 -   [TIBCO BusinessEvents With Kubernetes](Kubernetes)
--   [TIBCO BusinessEvents With Pivotal Cloud Foundry](Pivotal-Cloud-Foundry)
+-   [TIBCO BusinessEvents With Cloud Foundry](Cloud-Foundry)

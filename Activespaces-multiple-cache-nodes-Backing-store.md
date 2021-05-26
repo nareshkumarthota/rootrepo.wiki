@@ -1,13 +1,13 @@
 ## Introduction
 
-This page describes deployment steps for Activespaces store Application with multiple cache nodes in Pivotal Cloud foundry.
+This page describes deployment steps for Activespaces store Application with multiple cache nodes in Cloud foundry.
 
 ## Deployment
 
 1. Clone the repo:
      ```sh
      git clone https://github.com/TIBCOSoftware/be-tools.git
-     cd be-tools/cloud/pcf/examples
+     cd be-tools/cloud/cloud-foundry/examples
      ```
 
 2. Update environment variables for your BE image in as2store.yml file in cache and inference env sections.
@@ -43,4 +43,4 @@ cf add-network-policy inference cache-1 --port 50000 --protocol tcp
 
 ## Testing
 
-Test the deployed application using the steps mentioned [here](https://github.com/nareshkumarthota/rootrepo/wiki/Pivotal-Cloud-Foundry#testing).
+Test the deployed application using the steps mentioned [here](Cloud-Foundry#testing).
