@@ -9,7 +9,7 @@ This document describes how to deploy a `TIBCO BusinessEvents` application conta
 
 Note: We have tried on `Azure` cloud platform with [Small Footprint TAS for VMs](https://docs.pivotal.io/application-service/2-11/operating/small-footprint.html) which is a repackaging of the `TAS for VMs` components into a smaller deployment with fewer virtual machines (VMs), however steps outlined in this document should work similarly with other cloud providers as well as `TAS for VMs`.
 * Install [Cloud Foundry Command Line Interface (cf CLI)](https://docs.pivotal.io/application-service/2-11/cf-cli/install-go-cli.html) on your local machine which is used to interact with Cloud Foundry environment i.e. `TAS for VMs`
-* `TIBCO BusinessEvents` application container image. For more information refer to [Building TIBCO BusinessEvents Application Docker Image](Building-TIBCO-BusinessEvents-Application). Once you build the `TIBCO BusinessEvents` application container image, make sure to push the same on to preferred cloud Container Registry.
+* `TIBCO BusinessEvents` application container image. For more information refer to [Building TIBCO BusinessEvents Application Docker Image](Building-TIBCO-BusinessEvents-Application).We have used Fraud Detection sample application bundled with BE release for building the images. Once you build the `TIBCO BusinessEvents` application container image, make sure to push the same on to preferred cloud Container Registry.
 
 ## Setup
 
@@ -20,9 +20,10 @@ Note: We have tried on `Azure` cloud platform with [Small Footprint TAS for VMs]
    ```
 
    * `API-URL` is your API endpoint, the URL of the Cloud Controller in your TAS for VMs instance.
-   * `USERNAME` and `PASSWORD` are the Admin credentials in UAA section from Small footprint TAS tile Credentials tab.
+   * `USERNAME` and `PASSWORD` are the Admin credentials in UAA section from TAS tile Credentials tab.
+   
+For more information on command line options refer to [here](https://docs.pivotal.io/application-service/2-10/cf-cli/getting-started.html).
  
-
 2. Target a specific organization and space. 
      
      ```sh
@@ -39,7 +40,8 @@ Note: We have tried on `Azure` cloud platform with [Small Footprint TAS for VMs]
    ```
 
 ## Deployment
-
+Follow below steps to deploy BE application image with single cache and inference agents in Cloud Foundry.
+ 
 1. Clone the repo:
      ```sh
      git clone https://github.com/TIBCOSoftware/be-tools.git
