@@ -64,25 +64,27 @@ Follow below steps to deploy BE application image with single cache and inferenc
 
 3. Use the below command to deploy Business Events application:
     
-     * Deploy BE applications without cache using:
-     ```sh
-     cf push inference -u process
-     ```
-     * Deploy BE applications with cache using:
-     ```sh
-      cf push cache -u process
+    * Deploy BE applications without cache using:
+    
+      ```sh
       cf push inference -u process
-     ```
+      ```
+    * Deploy BE applications with cache using:
+    
+      ```sh
+       cf push cache -u process
+       cf push inference -u process
+      ```
 
 4. For Service discovery you need to create network policies to open communication between cache and inference applications.
 For BE application with Activespaces cache we need to use the below network policies:
 
-```sh
-# Enable network communication from cache to inference on tcp port 50000
-cf add-network-policy cache inference --port 50000 --protocol tcp
-# Enable network communication from inference to cache on tcp port 50000
-cf add-network-policy inference cache --port 50000 --protocol tcp
-```
+      ```sh
+      # Enable network communication from cache to inference on tcp port 50000
+      cf add-network-policy cache inference --port 50000 --protocol tcp
+      # Enable network communication from inference to cache on tcp port 50000
+      cf add-network-policy inference cache --port 50000 --protocol tcp
+      ```
 
 Note: For additional examples on multiple cache nodes refer to be-tools/cloud/cloud-foundry/examples folder.
 
