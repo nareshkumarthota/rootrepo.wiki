@@ -47,12 +47,20 @@ Follow below steps to deploy BE application image with single cache and inferenc
      git clone https://github.com/TIBCOSoftware/be-tools.git
      cd be-tools/cloud/cloud-foundry
      ```
-     
-2. Add required environment variables for your BE image in manifest.yml file in both cache and inference env sections. Ex:For FTL cluster update 
+
+2. The deployment uses manifest.yml file by default. Update the below mentioned details in the manifest.yml file.
+    
+    * Add required environment variables for your BE image in manifest.yml file in both cache and inference env sections.We have added sample environment variables from the Fraud Detection application example.Ex:For FTL cluster update  
       
       ```sh
        FTL/REALM_SERVER: <REALM_URL>
       ```
+    * Update BE Docker image. If your docker image is in a Private repository update Docker username. While pushing the application append CF_DOCKER_PASSWORD=PASSWORD to the cf push command as given below:
+   
+      ```sh
+       CF_DOCKER_PASSWORD=PASSWORD cf push <APP-NAME> -u process
+      ```
+    Note: If your Private repository is AWS ECR refer [here](https://docs.cloudfoundry.org/devguide/deploy-apps/push-docker.html#ecr). Google Container registry refer [here](https://docs.cloudfoundry.org/devguide/deploy-apps/push-docker.html#gcr).
 
 3. Use the below command to deploy Business Events application:
     
@@ -66,36 +74,17 @@ Follow below steps to deploy BE application image with single cache and inferenc
       cf push inference -u process
      ```
 
-4. If your docker image is in a Private repository update Docker username in manifest file. Use below command to deploy app.
-   
-   ```sh
-   CF_DOCKER_PASSWORD=PASSWORD cf push <APP-NAME> -u process
-   ```
+4. For Service discovery you need to create network policies to open communication between cache and inference applications.
+For BE application with Activespaces cache we need to use the below network policies:
 
-Note: If your Private repository is AWS ECR refer [here](https://docs.cloudfoundry.org/devguide/deploy-apps/push-docker.html#ecr). Google Container registry refer [here](https://docs.cloudfoundry.org/devguide/deploy-apps/push-docker.html#gcr).
-
-### Service Discovery
-
-For Service Discovery add below network policies with respect to application cluster type.
-
-#### Activespaces cluster with Activespaces cache
 ```sh
+# Enable network communication from cache to inference on tcp port 50000
 cf add-network-policy cache inference --port 50000 --protocol tcp
+# Enable network communication from inference to cache on tcp port 50000
 cf add-network-policy inference cache --port 50000 --protocol tcp
 ```
 
-#### FTL and Ignite Cluster with Ignite cache
-```sh
-cf add-network-policy cache inference --port 47100-47110 --protocol tcp
-cf add-network-policy inference cache --port 47100-47110 --protocol tcp
-cf add-network-policy cache inference --port 47500-47510 --protocol tcp
-cf add-network-policy inference cache --port 47500-47510 --protocol tcp
-```
-
-### Examples
-
-* Activespaces application with multiple cache nodes using Backing store. Refer [here](Activespaces-multiple-cache-nodes-Backing-store.md).
-* Ignite application with multiple cache nodes using Activespaces store. Refer [here](Ignite-multiple-cache-nodes-activespaces-store.md).
+Note: For additional examples on multiple cache nodes refer to be-tools/cloud/cloud-foundry/examples folder.
 
 ## Testing
 
