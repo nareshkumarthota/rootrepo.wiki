@@ -22,7 +22,7 @@ Note: We have tried on `Azure` cloud platform with [Small Footprint TAS for VMs]
    * `API-URL` is your API endpoint, the URL of the Cloud Controller in your TAS for VMs instance.
    * `USERNAME` and `PASSWORD` are the Admin credentials in UAA section from TAS tile Credentials tab.
    
-For more information on command line options refer to [here](https://docs.pivotal.io/application-service/2-10/cf-cli/getting-started.html).
+   For more information on command line options refer [here](https://docs.pivotal.io/application-service/2-10/cf-cli/getting-started.html).
  
 2. Target a specific organization and space. 
      
@@ -50,12 +50,12 @@ Follow below steps to deploy BE application image with single cache and inferenc
 
 2. The deployment uses manifest.yml file by default. Update the below mentioned details in the manifest.yml file.
     
-    * Add required environment variables for your BE image in manifest.yml file in both cache and inference env sections.We have added sample environment variables from the Fraud Detection application example.Ex:For FTL cluster update  
+    * Add required environment variables for your BE image in manifest.yml file in both cache and inference env sections.We have added sample environment variables from the Fraud Detection application. Ex:For FTL cluster update  
       
       ```sh
        FTL/REALM_SERVER: <REALM_URL>
       ```
-    * Update BE Docker image. If your docker image is in a Private repository update Docker username. While pushing the application append CF_DOCKER_PASSWORD=PASSWORD to the cf push command as given below:
+    * Update BE Docker image. If your docker image is in a Private repository update Docker username. While pushing the application append CF_DOCKER_PASSWORD=PASSWORD to the cf push command (in Step 3) as below:
    
       ```sh
        CF_DOCKER_PASSWORD=PASSWORD cf push <APP-NAME> -u process
