@@ -1,6 +1,7 @@
-You can containerize a TIBCO BusinessEvents application by using OCI container tool `docker` or `buildah`. You can also run the containerized TIBCO BusinessEvents application in a Kubernetes cluster on the cloud platform of your choice.
-
-These scripts will work from TIBCO BusinessEvents Version 5.6 onwards.
+You can containerize a TIBCO BusinessEvents application by using [OCI](https://opencontainers.org) compatible tools `docker` or `buildah`. You can also run the containerized TIBCO BusinessEvents application on various cloud environments but not limited to:
+* Kubernetes cluster on a cloud platform of your choice
+* Multihost clustering on Amazon EC2 using Weave Net and Docker
+* Cloud Foundry based VMware Tanzu Application Service
 
 ## Concepts
 
