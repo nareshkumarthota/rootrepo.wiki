@@ -7,17 +7,17 @@ You can containerize a TIBCO BusinessEvents application by using [OCI](https://o
 
 Before you begin, you must be familiar with the following concepts and services:
 
--   Docker concepts. See [Docker Documentation](https://docs.docker.com/).
--   Buildah concepts. See [Buildah Documentation](https://buildah.io/).
--   Podman concepts. See [Podman Documentation](https://podman.io/).
--   Kubernetes concepts. See [Kubernetes Documentation](https://kubernetes.io/docs/home/).
--   Administration knowledge of the cloud platform and the service that you want to use:
-    -   [Amazon Web Services \(AWS\)](https://docs.aws.amazon.com/)
-    -   [Microsoft Azure](https://docs.microsoft.com/en-us/azure/) and [Azure Kubernetes Service \(AKS\)](https://docs.microsoft.com/en-us/azure/aks/)
-    -   [Red Hat OpenShift Container Platform](https://access.redhat.com/documentation/en-us/openshift_container_platform/)
-    -   [Google Cloud Platform \(GCP\)](https://cloud.google.com/docs/) and [Pivotal Container Service \(PKS\)](https://docs.pivotal.io/runtimes/pks)
-    -   [Oracle Cloud Infrastructure \(OCI\)](https://docs.cloud.oracle.com/en-us/iaas/Content/home.htm)
--   Cloud Foundry based VMware Tanzu Application Service for VMs concepts. See [TAS Documentation](https://docs.pivotal.io/application-service/2-11/concepts/index.html).
+- [Docker concepts](https://docs.docker.com/) if you want to build BE container image using Docker
+- [Buildah concepts](https://buildah.io/) if you want to build BE container image using buildah
+- [Podman concepts](https://podman.io/) if you want to run BE container image using Podman on a Linux machine
+- Kubernetes concepts. See [Kubernetes Documentation](https://kubernetes.io/docs/home/).
+- Administration knowledge of the cloud platform and the service that you want to use:
+  - [Amazon Web Services \(AWS\)](https://docs.aws.amazon.com/)
+  - [Microsoft Azure](https://docs.microsoft.com/en-us/azure/) and [Azure Kubernetes Service \(AKS\)](https://docs.microsoft.com/en-us/azure/aks/)
+  - [Red Hat OpenShift Container Platform](https://access.redhat.com/documentation/en-us/openshift_container_platform/)
+  - [Google Cloud Platform \(GCP\)](https://cloud.google.com/docs/) and [Pivotal Container Service \(PKS\)](https://docs.pivotal.io/runtimes/pks)
+  - [Oracle Cloud Infrastructure \(OCI\)](https://docs.cloud.oracle.com/en-us/iaas/Content/home.htm)
+- Cloud Foundry based [VMware Tanzu Application Service for VMs concepts (TAS for VMs)](https://docs.pivotal.io/application-service/2-11/concepts/index.html) if you want to run BE container image on TAS
 
 ## Preparing for TIBCO BusinessEvents Containerization
 
