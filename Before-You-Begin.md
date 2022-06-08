@@ -10,7 +10,7 @@ Before you begin, you must be familiar with the following concepts and services:
 - [Docker concepts](https://docs.docker.com/) if you want to build BE container image using Docker
 - [Buildah concepts](https://buildah.io/) if you want to build BE container image using buildah
 - [Podman concepts](https://podman.io/) if you want to run BE container image using Podman on a Linux machine
-- Kubernetes concepts. See [Kubernetes Documentation](https://kubernetes.io/docs/home/).
+- [Kubernetes concepts](https://kubernetes.io/docs/home/) if you want to deploy BE container image using kubernetes.
 - Administration knowledge of the cloud platform and the service that you want to use:
   - [Amazon Web Services \(AWS\)](https://docs.aws.amazon.com/)
   - [Microsoft Azure](https://docs.microsoft.com/en-us/azure/) and [Azure Kubernetes Service \(AKS\)](https://docs.microsoft.com/en-us/azure/aks/)
@@ -33,6 +33,7 @@ Ensure that you have the following infrastructure in place:
     -   TIBCO BusinessEvents add-ons \(Optional\)
     -   TIBCO ActiveSpaces \(Optional\)
     -   TIBCO FTL \(Optional\)
+    -   TIBCO OIHR \(Optional\)
 
     **Note:** You do not need to unzip the installers.
 
@@ -40,7 +41,7 @@ Ensure that you have the following infrastructure in place:
 
 
     **Note** **\(macOS only\)**: <br>
-    On the macOS platform, you can build only Linux containers. To build a Container image on macOS, you must store the TIBCO BusinessEvents Linux installer ZIP file \(`TIB_businessevents-enterprise_<version>_linux26gl25_x86_64.zip`\) on your computer instead of the macOS installer ZIP file. Similarly, if your application uses TIBCO BusinessEvents add-ons \(OR\) TIBCO ActiveSpaces \(OR\) TIBCO FTL, download respective Linux installers on your computer.
-- When building image from local installation, build script looks for FTL_HOME, ACTIVESPACES_HOME & AS_HOME in the `be-engine.tra`, If they are defined with valid paths, respective artifacts are copied into the image. If you want to include/exclude any of them in the docker image make sure the path is updated/emptied properly for the respective field. In case of rms image, scripts will check for home path from `be-rms.tra`.
+    On the macOS platform, you can build only Linux containers. To build a Container image on macOS, you must store the TIBCO BusinessEvents Linux installer ZIP file \(`TIB_businessevents-enterprise_<version>_linux26gl25_x86_64.zip`\) on your computer instead of the macOS installer ZIP file. Similarly, if your application uses TIBCO BusinessEvents add-ons \(OR\) TIBCO ActiveSpaces \(OR\) TIBCO FTL \(OR\) TIBCO OIHR, download respective Linux installers on your computer.
+- When building image from local installation, build script looks for FTL_HOME, ACTIVESPACES_HOME, AS_HOME & HAWK_HOME in the `be-engine.tra`, If they are defined with valid paths, respective artifacts are copied into the image. If you want to include/exclude any of them in the docker image make sure the path is updated/emptied properly for the respective field. In case of rms image, scripts will check for home path from `be-rms.tra`.
 -   \(Optional\) For monitoring TIBCO BusinessEvents applications, install TIBCO Enterprise Administrator with the latest hotfix. For installation instructions, see [TIBCO Enterprise Administrator documentation](https://docs.tibco.com/products/tibco-enterprise-administrator).
 -   If you are running the application in a Kubernetes cluster on a cloud platform, ensure that you have an active account on that cloud platform.

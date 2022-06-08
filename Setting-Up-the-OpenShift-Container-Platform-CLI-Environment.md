@@ -9,19 +9,9 @@
 az login
 ```
 
-* Install az aro extension
-```
-az extension add -n aro --index https://az.aroapp.io/stable
-```
-
 * Register the resource provider
 ```
 az provider register -n Microsoft.RedHatOpenShift --wait
-```
-
-* Verify the extension using:
-```
-az -v
 ```
 
 * Create virtual network
