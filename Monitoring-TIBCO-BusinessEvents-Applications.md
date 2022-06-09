@@ -25,7 +25,7 @@ To monitor TIBCO BusinessEvents applications running on kubernetes cluster, run 
 
 4.  Update the following Kubernetes object specification \(`.yaml`\) files for TIBCO BusinessEvents Enterprise Administrator Agent:
 
-    -   beteagentdeployment.yaml - A deployment of TIBCO BusinessEvents Enterprise Administrator Agent conitainer image with the TIBCO Enterprise Administrator server URL and login details.
+    -   beteagentdeployment.yaml - A deployment of TIBCO BusinessEvents Enterprise Administrator Agent container image with the TIBCO Enterprise Administrator server URL and login details.
     -   beteagentinternalservice.yaml - An internal service for connecting to TIBCO BusinessEvents Enterprise Administrator Agent from other nodes
     -   k8s-authorization.yaml - A ClusterRoleBinding for binding roles to the user.
     These object specification files are available at BE_HOME->cloud->kubernetes->cloud_name->tea.
@@ -192,7 +192,7 @@ spec:
 
 # Moniter BE App with HAWK Microagent
 
-TIBCO BusinessEvents application can be monitored using HAWK Microagent. And can be veiwed in HAWK Redtail Web Console.
+TIBCO BusinessEvents application can be monitored using HAWK Microagent. App metrics can be veiwed in HAWK Redtail Web Console.
 
 Follow the below mentioned steps:
 
